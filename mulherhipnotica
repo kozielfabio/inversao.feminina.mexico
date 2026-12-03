@@ -360,7 +360,7 @@ footer em{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;color:va
 /* imagens: usa o arquivo de src/img. Se não achar (pasta não subiu ou página aberta no computador), usa a cópia embutida no fim da página */
 function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').split('/').pop().replace(/\.[^.]+$/,'');if(i.__e)return;var D=window.__EMB;if(!D){(window.__q=window.__q||[]).push(i);return}if(D[k]){i.__e=1;i.src=D[k]}}
 </script>
-<link rel="preconnect" href="https://pay.cakto.com.br">
+<link rel="preconnect" href="https://pay.cakto.com.br/exox5iw_1409006">
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1208952827491954&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -522,7 +522,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
         <p class="note">pago único · <b>cuesta menos que unos tacos</b></p>
         <p class="why" data-why>¿Por qué tan barato? Es el precio para las que hicieron el diagnóstico. Cuando se acaba el tiempo, desaparece.</p>
       </div>
-      <a class="btn pulse" href="https://pay.cakto.com.br/nv3yhih_1361761" data-checkout>Lo quiero de vuelta ya<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="btn pulse" href="https://pay.cakto.com.br/exox5iw_1409006/nv3yhih_1361761" data-checkout>Lo quiero de vuelta ya<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <span class="save" data-save>Hoy te ahorras $400</span>
       <div class="pay dark">
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l4.5 4.5L12 11 7.5 6.5zM12 13l4.5 4.5L12 22l-4.5-4.5zM6.5 7.5L11 12l-4.5 4.5L2 12zM17.5 7.5L22 12l-4.5 4.5L13 12z"/></svg>Tarjeta de débito o crédito</span>
@@ -596,7 +596,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
       <div class="row1"><span>Antes <s>$497</s></span><span class="off">80% OFF</span></div>
       <div class="big"><span class="cu">$</span><span class="v">97</span><span class="d">MXN</span></div>
     </div>
-    <a class="btn pulse" id="ctaFinal" href="https://pay.cakto.com.br/nv3yhih_1361761" data-checkout>Lo quiero de vuelta ya<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="btn pulse" id="ctaFinal" href="https://pay.cakto.com.br/exox5iw_1409006/nv3yhih_1361761" data-checkout>Lo quiero de vuelta ya<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <div class="timer" data-timer>⏳ Desaparece en <b data-clock>14:34</b></div>
   </div>
 </section>
@@ -611,7 +611,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
 <div class="sticky" id="sticky" aria-hidden="true">
   <div class="sticky-in">
     <div class="pr"><s>$497</s><strong data-sticky-price>$97 MXN</strong><small data-sticky-clock>termina en 14:34</small></div>
-    <a class="btn" href="https://pay.cakto.com.br/nv3yhih_1361761" data-checkout tabindex="-1">Lo quiero ya<span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="btn" href="https://pay.cakto.com.br/exox5iw_1409006/nv3yhih_1361761" data-checkout tabindex="-1">Lo quiero ya<span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </div>
 
@@ -632,7 +632,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
   var PRECO = 97;
   var PRECO_CHEIO = 497;
   var MOEDA = 'MXN';
-  var CHECKOUT = 'https://pay.cakto.com.br/nv3yhih_1361761';
+  var CHECKOUT = 'https://pay.cakto.com.br/exox5iw_1409006/nv3yhih_1361761';
   var CHECKOUT_CHEIO = '';
   var DURACAO = 14 * 60 + 34;
 
