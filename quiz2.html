@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu diagnóstico · Elisa Koscziol</title>
+<meta name="theme-color" content="#FBF7F3">
+<!-- Pixel da Meta -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1208952827491954');
+fbq('init','1817606176159125');
+fbq('track','PageView');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --cream:#FBF7F3;--paper:#FFFDFB;--sand:#F3EAE2;--blush:#F7E6E3;--blush-2:#EFD3D0;
+  --rose:#A6506A;--rose-2:#C2708A;--rose-deep:#8E3D57;
+  --gold:#B8925A;--gold-ink:#8A6A3B;--gold-soft:#E4CFA8;
+  --ink:#2A1E1B;--cocoa:#6B5650;--line:#EADDD3;
+}
+body{font-family:'Manrope',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;min-height:100vh}
+button{font-family:inherit;touch-action:manipulation}
+img{display:block}
+[hidden]{display:none!important}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(70% 40% at 0% 0%, rgba(239,211,208,.8), transparent 70%),
+  radial-gradient(60% 40% at 100% 100%, rgba(228,207,168,.45), transparent 70%)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,247,243,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:14px 20px 14px}
+.top-in{max-width:480px;margin:0 auto}
+.top-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.back{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--cocoa);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.back[disabled]{visibility:hidden}
+.who{flex:1;display:flex;align-items:center;gap:9px;min-width:0}
+.who img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 50%;box-shadow:0 0 0 1.5px var(--gold-soft);flex-shrink:0}
+.who span{font-size:13px;font-weight:700;color:var(--cocoa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font-size:12.5px;font-weight:800;color:var(--rose);background:var(--blush);border-radius:99px;padding:5px 11px;white-space:nowrap}
+.bar{height:6px;border-radius:99px;background:var(--sand);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-soft),var(--rose-2),var(--rose));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+.stage{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:10px 20px 40px}
+.stage.docked{padding-bottom:calc(230px + env(safe-area-inset-bottom))}
+.q{animation:qin .45s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes qin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--gold-ink)}
+.tag b{width:18px;height:1px;background:var(--gold)}
+.qt{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(33px,9vw,42px);line-height:1.03;letter-spacing:-.01em;margin:12px 0 10px}
+.qt em{font-style:italic;color:var(--rose)}
+.qs{font-size:15.5px;color:var(--cocoa);margin-bottom:18px}
+
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:14px 15px;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.35;cursor:pointer;box-shadow:0 10px 24px -22px rgba(110,60,50,.7);transition:border-color .2s,background .2s,box-shadow .2s;animation:pop .45s cubic-bezier(.2,.8,.2,1) backwards}
+.opt:nth-child(1){animation-delay:.06s}.opt:nth-child(2){animation-delay:.12s}.opt:nth-child(3){animation-delay:.18s}.opt:nth-child(4){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.oe{width:42px;height:42px;border-radius:14px;background:var(--blush);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.ot{flex:1}
+.ock{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--blush-2);flex-shrink:0;display:grid;place-items:center}
+.ock svg{opacity:0}
+.opt[aria-checked="true"]{border-color:var(--rose-2);background:linear-gradient(135deg,#FFF8F7,#FBEDEB);box-shadow:0 14px 28px -20px rgba(142,61,87,.7)}
+.opt[aria-checked="true"] .oe{background:#fff}
+.opt[aria-checked="true"] .ock{background:var(--rose);border-color:var(--rose)}
+.opt[aria-checked="true"] .ock svg{opacity:1}
+.opts.dim .opt[aria-checked="false"] .ot,.opts.dim .opt[aria-checked="false"] .oe{opacity:.5}
+.opts.dim .opt[aria-checked="false"]{box-shadow:none}
+
+/* slider */
+.slider{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:22px 20px 20px;box-shadow:0 14px 28px -24px rgba(110,60,50,.7)}
+.sv{text-align:center;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1;margin-bottom:4px;color:var(--rose)}
+.sv b{font-size:84px;font-weight:600}
+.sv small{font-size:26px;color:var(--cocoa);font-style:italic}
+.slabel{text-align:center;font-family:'Caveat',cursive;font-size:25px;color:var(--rose-deep);margin-bottom:16px;min-height:30px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:12px;border-radius:99px;outline:none;cursor:pointer;touch-action:pan-y;background:linear-gradient(90deg,var(--gold-soft) 0%,var(--rose-2) calc(var(--p,50%) * .6),var(--rose) var(--p,50%),var(--sand) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;border:3px solid var(--rose);box-shadow:0 8px 18px -6px rgba(142,61,87,.7);cursor:grab;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23A6506A' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/17px no-repeat}
+input[type=range]::-moz-range-thumb{width:34px;height:34px;border-radius:50%;border:3px solid var(--rose);cursor:grab;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23A6506A' d='M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/16px no-repeat}
+.sends{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--cocoa)}
+
+/* barra fixa embaixo: reação da Elisa + botão (nada pula na tela) */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(251,247,243,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -14px 30px -18px rgba(110,60,50,.35);padding:14px 16px calc(14px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.dock.show{transform:none}
+.dock-in{max-width:480px;margin:0 auto}
+.eli{display:flex;align-items:flex-end;gap:9px;margin-bottom:12px}
+.eli img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 50%;flex-shrink:0;box-shadow:0 0 0 1.5px var(--gold-soft)}
+.bub{flex:1;background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:14.5px;line-height:1.42;min-height:44px}
+.bub small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--rose);margin-bottom:2px;text-transform:uppercase}
+.bub .tx{animation:pop .35s cubic-bezier(.2,.8,.2,1) backwards}
+.dots{display:flex;gap:5px;padding:4px 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--rose-2);animation:dt 1.1s infinite}
+.dots i:nth-child(2){animation-delay:.18s}.dots i:nth-child(3){animation-delay:.36s}
+@keyframes dt{0%,100%{opacity:.25;transform:none}40%{opacity:1;transform:translateY(-3px)}}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:17px 22px;border-radius:99px;border:0;cursor:pointer;background:linear-gradient(135deg,#BE6C84 0%,var(--rose) 55%,var(--rose-deep) 100%);color:#fff;font-weight:800;font-size:16px;box-shadow:0 16px 30px -16px rgba(142,61,87,.85),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.4s .8s infinite;pointer-events:none}
+@keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+.btn:active{opacity:.92}
+.btn .arr{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+
+/* carregando */
+.loading{position:relative;z-index:1;max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+.ring{position:relative;width:132px;height:132px;margin-bottom:24px}
+.ring img{position:absolute;left:12px;top:12px;width:108px;height:108px;border-radius:50%;object-fit:cover;object-position:50% 50%}
+.ring svg{position:absolute;left:0;top:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bg{stroke:var(--sand)}
+.ring .fg{stroke:#A6506A;stroke-linecap:round;stroke-dasharray:390;stroke-dashoffset:390;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.loading h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:34px;line-height:1.05;margin-bottom:8px}
+.loading h2 em{font-style:italic;color:var(--rose)}
+.loading p{color:var(--cocoa);font-size:15.5px;margin-bottom:22px}
+.lsteps{list-style:none;width:100%;display:flex;flex-direction:column;gap:9px;text-align:left}
+.namebox{background:var(--paper);border:1.5px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 14px 28px -24px rgba(110,60,50,.7)}
+.namebox input{width:100%;height:56px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:18px;font-weight:700;padding:0 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.namebox input::placeholder{color:#B3A39C;font-weight:600}
+.namebox input:focus{border-color:var(--rose-2);box-shadow:0 0 0 4px rgba(194,112,138,.15)}
+.namebox .btn{margin-top:12px}
+.btn:disabled{opacity:.45}
+.skip{display:block;margin:14px auto 0;border:0;background:none;color:var(--cocoa);font-family:inherit;font-size:13.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lock{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12px;font-weight:700;color:var(--cocoa)}
+.lsteps li{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-size:14.5px;font-weight:600;color:var(--cocoa);opacity:.45;transition:opacity .3s}
+.lsteps li.on,.lsteps li.done{opacity:1;color:var(--ink)}
+.lsteps .c{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--blush-2);display:grid;place-items:center;flex-shrink:0}
+.lsteps li.on .c{border-color:var(--rose-2);border-top-color:transparent;animation:spin .8s linear infinite}
+.lsteps li.done .c{background:var(--rose);border-color:var(--rose);animation:none}
+.lsteps .c svg{opacity:0}
+.lsteps li.done .c svg{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* avatar redondo da expert: aproxima no rosto onde o navegador permite */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<script>
+/* imagens: usa o arquivo de src/img. Se não achar (pasta não subiu ou página aberta no computador), usa a cópia embutida no fim da página */
+function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').split('/').pop().replace(/\.[^.]+$/,'');if(i.__e)return;var D=window.__EMB;if(!D){(window.__q=window.__q||[]).push(i);return}if(D[k]){i.__e=1;i.src=D[k]}}
+</script>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1208952827491954&amp;ev=PageView&amp;noscript=1"></noscript>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1817606176159125&amp;ev=PageView&amp;noscript=1"></noscript>
+<div class="glow" aria-hidden="true"></div>
+
+<div class="top" id="top">
+  <div class="top-in">
+    <div class="top-row">
+      <button class="back" id="back" type="button" aria-label="Regresar a la pregunta anterior" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <div class="who"><img onerror="emb(this)" class="face" src="src/img/elisa-perfil.jpg" alt="" width="30" height="30"><span id="whoTxt">Tu diagnóstico con Elisa</span></div>
+      <span class="count" id="count">1 de 4</span>
+    </div>
+    <div class="bar"><span id="fill"></span></div>
+  </div>
+</div>
+
+<main class="stage" id="stage"></main>
+
+<div class="dock" id="dock" aria-live="polite">
+  <div class="dock-in">
+    <div class="eli">
+      <img onerror="emb(this)" class="face" src="src/img/elisa-perfil.jpg" alt="" width="34" height="34">
+      <div class="bub" id="bub"><small>Elisa</small><div class="dots"><i></i><i></i><i></i></div></div>
+    </div>
+    <button class="btn" id="nextBtn" type="button">Continuar<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+  </div>
+</div>
+
+<section class="loading" id="loading" hidden aria-live="polite">
+  <div class="ring">
+    <img onerror="emb(this)" class="face" src="src/img/elisa-perfil.jpg" alt="Elisa Koscziol" width="108" height="108">
+    <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true"><circle class="bg" cx="66" cy="66" r="62"/><circle class="fg" id="ringFg" cx="66" cy="66" r="62"/></svg>
+  </div>
+  <h2 id="loTitle">Leyendo tus <em>respuestas…</em></h2>
+  <p>Un momentito. Estoy armando tu diagnóstico.</p>
+  <ul class="lsteps" id="lsteps">
+    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Leyendo lo que me contaste</li>
+    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Identificando tu patrón principal</li>
+    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Midiendo qué tan activo está</li>
+    <li><span class="c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>Apartando lo que te quiero enseñar</li>
+  </ul>
+</section>
+
+<script>
+(function(){
+  'use strict';
+  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function withQS(href,extra){
+    try{
+      var u=new URL(href,location.href);
+      if(location.search)new URLSearchParams(location.search).forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v)});
+      if(extra)for(var k in extra)u.searchParams.set(k,extra[k]);
+      return u.href;
+    }catch(e){return href}
+  }
+  function buzz(){try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
+
+  var name=store.get('pif_name')||'',N=name?esc(name):'';
+  if(name)$('whoTxt').textContent=name+', tu diagnóstico';
+
+  /* E = Entrega Antecipada · P = Plantão Emocional · L = Laço Aberto · R = Roteiro Repetido */
+  var steps=[
+    {tag:'Tu momento',title:(N?N+', platícame':'Platícame')+': ¿cómo están <em>ahorita?</em>',sub:'Elige la que más se parece a tu historia.',opts:[
+      {e:'💞',t:'Estoy con él, pero se enfrió',s:{E:2,P:1},r:'Está ahí, pero no está. Eso duele de una forma que nadie ve.'},
+      {e:'🌗',t:'Desaparece y regresa. Desaparece y regresa.',s:{P:2,R:1},r:'Y cada vez que regresa parece un "ahora sí". Justo eso es lo que te tiene atrapada.'},
+      {e:'🥀',t:'Terminamos y lo quiero de vuelta',s:{L:3},r:'Entonces pon atención. Sí se puede cambiar la dinámica aunque ya hayan terminado.'},
+      {e:'🔁',t:'Estoy soltera, pero siempre atraigo al mismo tipo',s:{R:3},r:'Cuando el tipo se repite, el problema nunca fue el hombre.'}
+    ]},
+    {tag:'Tu reacción',title:'Se tardó en contestarte. <em>¿Qué haces?</em>',sub:'Sé sincera. Nadie te está viendo 🤍',opts:[
+      {e:'📱',t:'Le mando otro mensaje, "nomás para ver si le llegó"',s:{E:2,P:1},r:'Cada mensaje de más le dice: "puedes desaparecer, yo aquí sigo".'},
+      {e:'👀',t:'Me la paso abriendo WhatsApp para ver si está en línea',s:{P:3},r:'Y él lo siente. Un hombre siente cuando alguien está de guardia esperándolo.'},
+      {e:'🔍',t:'Releo toda la conversación buscando en qué la regué',s:{P:1,L:2},r:'Te vuelves detective de una conversación que nada más tú estás investigando.'},
+      {e:'🙃',t:'Me hago la tranquila, pero por dentro es un caos',s:{P:2,R:1},r:'Fingir cansa el doble: sientes todo y encima lo tienes que esconder.'}
+    ]},
+    {type:'slider',tag:'Intensidad',title:'Del 0 al 10, ¿qué tanto <em>ocupa tu cabeza</em> hoy?',sub:'Desliza la bolita. Sin juzgarte.'},
+    {tag:'Lo que duele',title:'¿Qué es lo que más te <em>duele</em> hoy?',sub:'Última pregunta. Contesta con el corazón.',last:true,opts:[
+      {e:'😮‍💨',t:'La ansiedad. Mi día gira alrededor de él',s:{P:3},r:'Cuando tu día gira alrededor de alguien, te vas perdiendo a ti misma. Eso va a cambiar.'},
+      {e:'⚖️',t:'Sentir que doy mucho y recibo poco',s:{E:3},r:'Ese desequilibrio no es casualidad. Es justo lo que vamos a voltear.'},
+      {e:'🕯️',t:'Extrañar a alguien que quiero de vuelta',s:{L:3},r:'Extrañar no es debilidad. Pero no puede mandar en tu vida. Ahorita te enseño por qué.'},
+      {e:'💭',t:'El miedo a que nunca me elijan de verdad',s:{R:2,E:1},r:'Que te elijan no depende de que seas más. Depende de que dejes de ofrecerte antes de tiempo.'}
+    ]}
+  ];
+  function sliderText(v){
+    if(v<=3)return 'Está más ligero. Qué bueno: es el mejor momento para voltearlo antes de que empeore.';
+    if(v<=6)return 'La mitad de tu cabeza es de él. Y ni se lo imagina.';
+    if(v<=8)return 'Vive ahí sin pagar renta, ¿a poco no? Vamos a arreglar eso.';
+    return 'Lo sé. Está cañón. Respira, esto tiene salida.';
+  }
+  function sliderLabel(v){
+    if(v<=1)return 'estoy en paz';if(v<=3)return 'de vez en cuando';if(v<=6)return 'buena parte del día';if(v<=8)return 'casi todo el tiempo';return 'vive aquí';
+  }
+
+  var stage=$('stage'),fill=$('fill'),count=$('count'),back=$('back'),dock=$('dock'),bub=$('bub'),nextBtn=$('nextBtn');
+  var answers=[],cur=0,timer=null,leaving=false;
+  var CHECK='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+  var ARR='<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+
+  function react(text,instant){
+    clearTimeout(timer);
+    dock.classList.add('show');stage.classList.add('docked');
+    bub.innerHTML='<small>Elisa</small><div class="dots"><i></i><i></i><i></i></div>';
+    function put(){bub.innerHTML='<small>Elisa</small>';var d=document.createElement('div');d.className='tx';d.textContent=text;bub.appendChild(d)}
+    if(instant||reduce)put();else timer=setTimeout(put,550);
+  }
+  function hideDock(){clearTimeout(timer);dock.classList.remove('show');stage.classList.remove('docked')}
+
+  function render(i){
+    cur=i;hideDock();
+    fill.style.width=((i+1)/steps.length*100)+'%';
+    count.textContent=(i+1)+' de '+steps.length;
+    back.disabled=i===0;
+    var st=steps[i];
+    nextBtn.innerHTML=(st.last?'Ver mi diagnóstico':'Continuar')+ARR;
+    var card=document.createElement('section');card.className='q';
+    card.innerHTML='<span class="tag"><b></b>'+st.tag+'</span><h1 class="qt">'+st.title+'</h1><p class="qs">'+st.sub+'</p><div class="body"></div>';
+    var body=card.querySelector('.body');
+    if(st.type==='slider'){
+      var v=(answers[i]!=null)?answers[i]:5;answers[i]=v;
+      body.innerHTML='<div class="slider"><div class="sv"><b>'+v+'</b><small>/10</small></div><div class="slabel">'+sliderLabel(v)+'</div><input type="range" min="0" max="10" step="1" value="'+v+'" aria-label="Del 0 al 10, qué tanto ocupa tu cabeza hoy"><div class="sends"><span>0 · estoy en paz</span><span>10 · vive aquí</span></div></div>';
+      var rng=body.querySelector('input'),sv=body.querySelector('.sv b'),sl=body.querySelector('.slabel'),deb=null,lastBand=-1;
+      function band(n){return n<=3?0:n<=6?1:n<=8?2:3}
+      function paint(){rng.style.setProperty('--p',(rng.value*10)+'%')}
+      paint();
+      rng.addEventListener('input',function(){
+        var n=+rng.value;answers[i]=n;sv.textContent=n;sl.textContent=sliderLabel(n);paint();
+        if(band(n)!==lastBand){lastBand=band(n);buzz();clearTimeout(deb);deb=setTimeout(function(){react(sliderText(n))},250)}
+      });
+      lastBand=band(v);
+      setTimeout(function(){if(cur===i)react(sliderText(v),true)},answers.length>i+1?0:600);
+    }else{
+      var wrap=document.createElement('div');wrap.className='opts';wrap.setAttribute('role','radiogroup');
+      st.opts.forEach(function(o,j){
+        var b=document.createElement('button');b.type='button';b.className='opt';b.setAttribute('role','radio');
+        b.setAttribute('aria-checked',answers[i]===j?'true':'false');
+        b.innerHTML='<span class="oe" aria-hidden="true">'+o.e+'</span><span class="ot"></span><span class="ock">'+CHECK+'</span>';
+        b.querySelector('.ot').textContent=o.t;
+        b.addEventListener('click',function(){
+          if(answers[i]===j&&dock.classList.contains('show'))return;
+          answers[i]=j;buzz();
+          var all=wrap.querySelectorAll('.opt');
+          for(var x=0;x<all.length;x++)all[x].setAttribute('aria-checked','false');
+          b.setAttribute('aria-checked','true');wrap.className='opts dim';
+          react(o.r);
+        });
+        wrap.appendChild(b);
+      });
+      if(answers[i]!=null){wrap.className='opts dim';react(st.opts[answers[i]].r,true)}
+      body.appendChild(wrap);
+    }
+    stage.innerHTML='';stage.appendChild(card);
+    window.scrollTo(0,0);
+  }
+
+  nextBtn.addEventListener('click',function(){
+    if(leaving)return;
+    if(answers[cur]==null)return;
+    if(steps[cur].last){if(name)finish();else askName();return}
+    render(cur+1);
+  });
+  back.addEventListener('click',function(){if(leaving)return;if(cur>=steps.length){render(steps.length-1);return}if(cur>0)render(cur-1)});
+
+  /* quem pulou a conversa: pede o nome antes do resultado (opcional) */
+  function cleanName(v){
+    var s=String(v||'').trim().split(/\s+/)[0]||'';
+    s=s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ'-]/g,'').slice(0,18);
+    return s?s.charAt(0).toUpperCase()+s.slice(1).toLowerCase():'';
+  }
+  function askName(){
+    cur=steps.length;hideDock();fill.style.width='100%';count.textContent='pronto';back.disabled=false;
+    var card=document.createElement('section');card.className='q';
+    card.innerHTML='<span class="tag"><b></b>Ya casi</span><h1 class="qt">Tu diagnóstico <em>ya está listo.</em></h1><p class="qs">¿Cómo te llamas?</p>'+
+      '<form class="namebox" id="nameForm" autocomplete="off" novalidate><input id="nameInp" type="text" placeholder="Tu nombre" maxlength="30" enterkeyhint="go" autocapitalize="words" aria-label="Tu nombre">'+
+      '<button class="btn" id="nameBtn" type="submit" disabled>Ver mi diagnóstico'+ARR+'</button><p class="lock">🔒 Solo lo ves tú</p></form>'+
+      '<button class="skip" id="skipName" type="button">saltar y ver el resultado</button>';
+    stage.innerHTML='';stage.appendChild(card);window.scrollTo(0,0);
+    var inp=$('nameInp'),btn=$('nameBtn');
+    setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},300);
+    inp.addEventListener('input',function(){btn.disabled=!cleanName(inp.value)});
+    $('nameForm').addEventListener('submit',function(e){
+      e.preventDefault();var v=cleanName(inp.value);if(!v){inp.focus();return}
+      try{inp.blur()}catch(x){}
+      name=v;N=esc(v);store.set('pif_name',v);finish();
+    });
+    $('skipName').addEventListener('click',function(){finish()});
+  }
+
+  function compute(){
+    var sc={E:0,P:0,L:0,R:0},k;
+    steps.forEach(function(st,i){
+      if(st.type==='slider'||answers[i]==null)return;
+      var s=st.opts[answers[i]].s;for(k in s)sc[k]+=s[k];
+    });
+    var q1=steps[0].opts[answers[0]||0].s,q1top=Object.keys(q1).sort(function(a,b){return q1[b]-q1[a]})[0];
+    var order=['E','P','L','R'].sort(function(a,b){
+      if(sc[b]!==sc[a])return sc[b]-sc[a];
+      if(a===q1top)return -1;if(b===q1top)return 1;return 0;
+    });
+    /* porcentagens que somam 100 sem inverter a ordem */
+    var total=sc.E+sc.P+sc.L+sc.R||1,pct={},sum=0,raw={};
+    order.forEach(function(k){raw[k]=sc[k]/total*100;pct[k]=Math.floor(raw[k]);sum+=pct[k]});
+    order.slice().sort(function(a,b){return (raw[b]-pct[b])-(raw[a]-pct[a])||order.indexOf(a)-order.indexOf(b)})
+      .slice(0,100-sum).forEach(function(k){pct[k]++});
+    return {top:order[0],order:order,pct:pct,intensity:answers[2]!=null?answers[2]:5,at:Date.now()};
+  }
+
+  function finish(){
+    leaving=true;hideDock();
+    var res=compute();store.set('pif_result',JSON.stringify(res));
+    try{if(typeof fbq==='function')fbq('track','Lead',{content_name:'Teste concluído'})}catch(e){}
+    $('top').hidden=true;stage.hidden=true;
+    var lo=$('loading');lo.hidden=false;window.scrollTo(0,0);
+    if(name)$('loTitle').innerHTML=N+', estoy leyendo tus <em>respuestas…</em>';
+    var lis=document.querySelectorAll('#lsteps li'),fg=$('ringFg'),k=0,step=reduce?150:750;
+    /* o resultado vai junto no link, caso o celular não guarde nada */
+    var dest=withQS('quiz17.html',{d:res.top+res.intensity});
+    function tick(){
+      if(k>0)lis[k-1].className='done';
+      if(k<lis.length){lis[k].className='on';fg.style.strokeDashoffset=390-(390*(k+1)/lis.length);k++;setTimeout(tick,step)}
+      else setTimeout(function(){location.href=dest},reduce?100:400);
+    }
+    setTimeout(tick,200);
+  }
+
+  /* se ela voltar pra esta página pelo botão do celular, recomeça limpo */
+  window.addEventListener('pageshow',function(e){if(e.persisted){leaving=false;answers=[];$('loading').hidden=true;$('top').hidden=false;stage.hidden=false;render(0)}});
+
+  render(0);
+})();
+</script>
+<script>
+/* cópias embutidas das imagens (só entram se o arquivo de src/img não carregar) */
+window.__EMB={'elisa-perfil':'data:image/webp;base64,UklGRgYUAABXRUJQVlA4IPoTAAAwZACdASrIAMgAPm0uk0YkIqIjKxS9CIANiWUGeP0HxyFN+X6YEfL1Qf33eZ863p5UC4/S3mVtXuZ/Zc3t7XiSJ360eeA8DVUzWoHRcqwczT/6YrDSHCL0BgWXbahM/bw5QH7iNs5Ma0AU01iBkhEHsczuyXCHBvIY1dGuxF/DgrbugTpa58GYaC0nhuwqL9WIx2VqyUOL0Q4zeMRGhekgcOUNTMEQdt9MS+yuaescS1VQCFpxa6zt5fmwXxG/ETRRZQWEPeIZUA/toUnv7+tz0wkzDjRIN54V1CBt6u67/OBc28jybX0Iu38mgU7LOhslQjgJu2yfX6goWbzNQpdKgJyvu11dpJv/B+tSPdWo/c9pnS5Q2dmQbE7N2rfi5eR0KHxetNny0iM5Oh5GB3w2oiUf5zIRDiUmyEijZ5J5UZbZ9jxkU9iWjHhFcW+NIRiP1EkaDZOKEcbN1cYJ0AtK/FcNHJ2FIoPcAruSGm0l8U1vGm/6+pnznWgh70jsDESUH8izI6tf/xjd4mQICjJfPlDdHXVsEsFnqX3fehzqtCon400JJVXfuDPtEyvDH5lEzc9DLf2ilgHAx37xBDKqb7H+1IoEsF2AzbT4yUXuzupFlBVfLydCQDKWdWrS70pOuo9KvjmNlBcqSme9Pwa91th5grj6I7tmbeYs8fbLhyuoMG6RIWiC4usOu8f55OPYF4KEPeqsp8cTjrgCfOFv6/ENVD5DDq+CZW8ZA8HkfjQe3g84tx1tZ71CaHlTHtv51Nnm9ssAh+qX3MPIFocSpj5RACY2GfanpE2+rXv+4PatesiV8bLSMd35SJSaEBy/cMRZfJvxzZ18Orkg/88m7AoI4anJETTYwHQ4OutdQtlifqqZc+zy8443PxOLraBcPyuDVXrzH51IUqEmYEHr4KzwTeEaMMZcty5UnQWUTICFUsdjBRvxaziXAidewJMubANbDwHnINkcAQUIlua6ftA2IaHAEuFneLau7Q5i4SBDkRz6UWWMZp8heDRtC3v3NCgo4MNXliJW0SjGciQb7blxP4vHsCCHr+3E1CAWPtwCqu3SJBmxmAAA/u3ChxzAg7w+7J6JcW1ErvA750yioGU8VOPNMSAVb1MUFG+Z/O+U0Ffj4/Y8r76/G2UhO5Es+oVDOKrKP8B9PCmErxUcVGBNT8vkxgQ4EdZI1+xlvXbV0TVhBKGaiMJpBnobRgw1l1tkzaQ9JL80XelwuSQ6paJo1n8TGt8JVYjM+NgSkRHRaK4dO+7zai5H5MG+3A3MyS8YHoSC1otYrJMnhEvJQf254zTTLX8sOeki3aPRXscZuc9k33Bs5MyzXjV5rU89Se5u7LbcjQcVa0ibaZbO5LhCUw1NB0dKqatHbhV5tebSLXg0JL+XCuJ/MpVhfQEC3NVCR4t0gkEzvV8MRlTgs16+8Roj66H6WD7pr+SZyR7vpe3WOOkvIb6dU4L2S49IfQffnOU6XfVDE5VDVuMR6b1028U7sw0WzDqlcwI6Dq/ctn9u41BEMo6A+wlvACnAshLdIJJYh/2gG1EoqVhq/qBwsXm14gbGCpzXDywaqIHIGU6WYUO9sUs6QSoaiOHh3PPMtkc+RX0GO22Lobe/Hvp3tVoOwG8Ap3jO2stCHdBv5h5vFMUGkDpYuJjxoDMtijaVph6KzU/KLbCUftDYcOBNFGKgiyfyRJLGSx4rLtwzHa3syBZCR6I7yG4dSdJm7E7w1lWNmYct7i+rydpWSrFylQ0X49jaPY1wpy485PKFwJ7zLbVHIWsNJCGu1u/4Z+XqxS4Ba2tPGviU9oFG5lvxE0XH4gLkNTqMUQUbzShVSSyPswbWsZ3tnNJo9mNjOuZPYW9qOoH8Kk7967Ots77Jd1WKmIfN+NU+Q210/MonkQFvTnlBuQ16XsafpXdbOJWQVcWztmR6IZ0iBhf6m+wlgkJLrtSMZ7eKyxSSfwJNQQUzGTbcU2ICAnTZkAueejq2CzwM/qyy+TaHOt6ngYogUEAoKEMLG4j3pWP7U8L6r8QtF342mFlJ60slg7TUMa/gkttOk2ICtKrj17ZqrEwuf3f6Ab5v25pLVWu7u+It10FngqtpeKlwoK71xIkZ5oCFddLb78iIJ8vS+D8u3cs8AAv59Z/cqNtXL0R9CG4Z6SqTY9H1SDt6yMgmVXymVSB+yZQseOvq7CxeR5ISIaeHrg+GS7CVEjwKS2MDvRTUUbgXzR7a0QfLca8uI7sL0IJOq0fEwFIK1bGzo/v+yj/U0MBjD/TogTArJFHpfsiaR67uhyqsvJBiY164iUw4/+5sbk30hWM8CsitCGlVGAYMBqVyTCq/lnu3PVeRnnktTnaA0FOJVLND+z+9H08VIWO6LoXho4f3EtO4WFQk4fNiemRPpmfhhsSrxPaBLWqN+WOW0lr7mUIXpQHlc6jH4M+BtwR1zUJXGx7u0dSAGn2Ye6RhJ/gw67OoFRJHYyj/39MbLjUWYTedfH3KFUcsnQ0qVpymwajiwFCh5ILPw6J+to6vrb8+GOjDUEKBEkhW9Xlezze8l7pQOg5pz/ikcMBSSBMQan6yEpeQ4/lByDCq4MHKQ/t5+2FyE1U8a2Vp+nN38XMh6kIT+kC7mH9zxPsmD/sDW50VyrWjbEym4sdZ6etwOm12D5qtWxJFdyfzuB1iDpP1NlSjGgw9NHaMU+LRFsJfxtojk3Jtb5xkaRpcVzGFON0+lIvoTqTDRYPV6wWMTbRp6cxP2t5iWhJrdJ3JSjdw26ejCSEacfP3fRwA5RBO70DHanc7//ohXkxeyQKerWbJC0B1I5F9YoPOpkv8y7ihGj6p2XYHFsFoPPRmBUms8vj+wErqZg0P/l52tawd7AXRYZHtUWRAHykIaBCOlHiezyrCAcLIJvKGA44qUC0BzJR7kJzO9urog5mQwbf0mYNIaPxqPfwFNWogKfi3IuP1nq5e/RiCZQNGclwDMTt6uUnZGYWTbXSJabbJhOdkK2KMRS9cnUddsCCHzHqg5pacSJKqkzIYNWhPrDDN4IWuDzYu5rI1j8T9zPEHlGUbk2zLSNTUWP1vt4SWB0FeLedtG3zZBxADPvWAALdKEPjG+p91jRXTgc8ROt2pX6igICkqkea2ZBw59UEQFWAGEXInbOLJOjuKoB47gPkzAZNddjc8UXYn6awyzjuA94Sh1314UhAFEidtz0VOpCNbA0L8DwyDqbs/muwRjJyVjqieVqQjPbDkOY1MdAaYTzczc4/EK3GbnWyHwAldnAnNlc5Ml2V8OBYC6ecSgu6CcpZvejtqwov6f9OKIMfz/TEPVjEj+mxZFdYvAwSA2advL61WZSvYqEgd3ZUvD9DHWMvEOIKAcPaW7SYyqDeaSRjZl8MhXCrpJ165ZeZU2FhBOqAzn08QKU95xPy7Hb0KaJksn8bxF/qxdjaBpMXWzIh1+Y70Bimln2GAWCoElFeXDR9qgMuYQMx8fnb0yV/ajg0j+qrtPxubUCpo0UWat3EIF0ARtVXk91ono7WALEj8bEVVTEqa86l15+pyCvJpDlEvO6J+9g9CmllgJtiRvDg4BCegIh/IpaLlQ/TxoqgMTVGh9uBRAbVR0QSjF/RIDYlTfXcGUvGlMoRtZ3HJXk1fWy6iohkAA8W1M+XCE/9Ih88gFrlOkyxrZwPuCVBeX/okHBdyDWFH6oM+AxsiPbilMUQSjffB81dhDr+Ur5o8V5Xjla98O/MaBAIe5GY6lZww8CnMpc9D3ApyQyW8LgLe/9fV+/edmC06+wJnU1Zabk4W/l6PJh/SbUu+HkqLe6NOQC2znlydbk06A+aUPYr97DQcR3GvWB3OjGFQnOy0Sj7Z+u/krvRWC7SvMDJLPvMzfOzrKq+GPVqEU7uoRz67WmAFf2l5HOSGw8HrutvjFG8nAsP+/Kg/2R/KKbWW87Auiu1menoi10iN3znAbmA/YtmxRHcp2PyUbJb6a8Ix2+J+wx69R91VhrtRoTQ61YuTl5gh68zGI7NmSPEIHknwtFGWHMuHha3Y0hak0gklKmKHy2IM0WaEQ1hX9zGRlAa3bOdiyItsIYyde2cOKkDLA/5Chw95RvHyXAbQS7feEJtL0Czqa5sOIeTF6jA5q3iRA9eNz6Hsx8YnyKZDOEmd8JNP02yNszzuZ8Rk1GrKCTRGjhtUnsGPu3dMyETa2ekn8uxB9shnxgpiG4hsg4ZshVmLgtMqm043hFq23yL+eE4Sg9gK/amcDZM0i8iA6c3mHw3amUtBrSzgRQGVLFU3f2FFt5YHiFwHDMF1FP5cwKVeywttkCH8Oxl1XQi70co0gbf5tr2+7c4BZPEklwIO118Ri8BXOpDMhH7sOgubSobRFCzdtCxa/YmsjtnwX9FTvLI5yReNtWb4UcA+yvdxgwAfJAIlJ4zicU9sExdLXq5Ff+5Re4EV03deOTXNPyhd58hvxANXGdEtn3CRfAP9mig07OfPKmbmLzmS/jUF25gsPBCBC/N1o8xXD5NGpDjuvi1D0I7hGIG/fPZ6mFb7RXE3T6cazJHP42rdXUnbd4pT2L7W3kqjwHbAor1KV+fdrLHdWh2yFNZju3jUL2cjQppTazMS+0hsG54HabkJvsMhMpcSHHvIUqlaX7siKtBvsAtaMUnAR3TaWXiychhPJehSM6j2/9+xJM632/99dvFxJ71y3VwuSnItPqero26sGgT1Fz1B4BbwACDPsaV7FkeZMU39NMydQIrtMnJXMn4iySmkxk87woHQpZDRLnjklC/sYmrdPlDmp+BRHNciB3qfEXd1g5w07GjzfJ0ZGLHLYMVx+09x1hDeKA1hJ5YlO2X7G5blckru5zKjVzOHh8eOmpbSWRL8kErYBmiTGVPDQAvYBB0oOTREC/luitJK4aGknFhY4/4jXbgygNF6XoRstcPgtXgQMi8b57LvT7B++GqUKi+/OvV0zo29KF1t1VSBCu0MLDHu+aezJFspjYuFuAqM7dS/aJAewoDQvH/C5SgTt3WDJiQsqFCuRxiYVHvhwBQ93RGW/L6GgZYPDvj2PHK75F5KVHLFlW3YHO5YCQhxpZeZBlTBwUakkA5us7G8H7S20fVOkmHostXFFsgFvha/TUMTjOK0aEI3t2tOrtToAR/JX+SnV1t+nkSNRQSEIm1GGrWUBgsNwZBJgJjKQzfRabNY1D4fyULNjzfxpUeVDSlccvnAuW15ZNKfxs3orTXQrczLLLGaEXIM+Bbt0SxDsEauTeVhnWB54szXxUmJkWiukF9Bnv5hOXDsPyZRvLRKqFbFdKkQKJx1ZAOuVol8qk0PVSQUxLSWnDOmAw03JHsw+rqQqT6YnVC46qD7f/wIom1QC3007uwKd8HiuHROOHyMKyMPXR6UcsAX2sEa3rkVV0P99ZtQxk4evFHzawA5YSpiNyYwtr2mVvlbfFaNQkujLIfYC+RtfNw6TAg58yVoApcGdZgIpnCGaVH03dq/uoUpdHxKhlx3miycPUCLYoCLCQwTdP05wrmZl1TwYGMBOlqEH7VujsUrKSZ9NxjHaVIM2a20ftvAbejzQaY23KXfJIb/bCFzCquQsesiOYiIVFqSSSU9WlMJuiys0Qaaq1h2UXkUz62khbBXgayJWh3LGVdGB3nr3h6ueoSwc8QLxMGdgHcBcxl0iGFPOyb1y640g/ytEa4xJEq25kHSI46NFyBWg4kQnbt0mkO4/q7pQKvtHqn3cC9Cos2M8uwZUZ9k3io94u8wtOvy5LwfNtAViuHNOPyr0HxoWMi6av/vsWo4Zhhm4VEzNJ1YG6wFxvHSHccohA6ArV0qaYBEMYs+q9whKko02OyHqDyCfVvLNzDn8CuqwYhQgnu7UIgf1kZdkFkp/qAQihoT95ks6bWyFpCyZG0K3PUi7MZ6YypcPY+OZjxqjf6pPqrtRNHs+4gHnAjxzspuDfbKA6NUgZgsCrn+LFkd1q5UDgM6aNPzWQyicRpyN9CVzXGBRn3w0DhsgOSQQlnu9mxPVF9hjIzCliN0P6U4ba3Xh+caRxykebwstbXhb0J63aTLzpa/vFXspEIl3hsw1QUcbqmwId+jbH3T4THsBlTn7RXkQ/pS/Q50tEMX4FNlE1oET9FE0mc4l+aZX+GsKQMcvsAq+uv/UkzIkX3xAgkKQh4aQSNCkKl4jHcV+TSalbkkisydUPCVOz+ReFEquUueg8zDsLNWSXcUBDy3qmmBfY4TyXOOKtAKD6zKXysdKdMP32BYeRPDZ2v+zH0rSuJQH9cBzAqwGiC7RfR8fswDBYPM8w3CeHqXj+Fz/8uhCef5tLkMH3RLAZHmxcCltIP/dKI3iWp/bHOpt6zePxOPXM6aLOqWZ54jiiDFwlgZjxT2RdGwLhpV0oim5+MlnMWtaEpxRaKVBxDolKgciEbLbo3OBfC7O++dTQ9zD6vb5QwL7quC18FHokjN3RQSBWDofXxGhzrMLgqPU+5vAEbDjIevOfctIAKkhtANj6gHUe5Rhimbt/uKltW0tA4xXC6sPPzV8y1/KA7XXtjfHvsMC0JliAVJJBrRHyYjYOh5KI65D0vBAQqw8obFKJ2xzND00wFqLVdEi82RPVYPc7Pn52la1jq1PWZlR12KA1euoD4t5keaq3g3iuuTe5XZ0mVWXTuEMmA8okuX4zr4uaSeUNWlgrvhAopMm9W3/QGyIskZCOyiek1eowswgVSybZA9Z2x70gkZEyCztMoIfgTJ8tT2hStso9AGJDCCZkUhle5lbPVTA/nC2XVs8FBVkcUg37/C5c6E0iIeSx6Nny4C0pWRZXmFzb2KyUdrTbxch1AAAA=='};
+(window.__q||[]).forEach(emb);window.__q=[];
+</script>
+</body>
+</html>
