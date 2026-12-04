@@ -357,6 +357,58 @@ footer{border-top:1px solid var(--line);color:var(--mu-2);text-align:center;padd
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 .js .reveal.on{opacity:1;transform:none}
 @media (max-height:760px){.hero{padding-top:16px}.hero .hand{display:none}.hero h1{font-size:35px;margin-top:14px}.kit{margin:18px auto 0;transform:scale(.86);transform-origin:50% 0;height:300px;margin-bottom:-22px}}
+/* ===== 2 planos ===== */
+.plans{display:flex;flex-direction:column;gap:22px;margin-top:4px}
+.plan{position:relative;border-radius:24px;padding:24px 16px 18px;background:rgba(0,0,0,.22);border:1.5px solid var(--line-2)}
+.plan.best{background:linear-gradient(180deg,rgba(233,201,135,.12),rgba(233,201,135,.03));border-color:rgba(233,201,135,.65);box-shadow:0 0 0 4px rgba(233,201,135,.06),0 26px 50px -30px rgba(0,0,0,.9)}
+.ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,#F3DCA4,#C9A86A);color:#1A1311;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 13px;border-radius:99px;box-shadow:0 8px 18px -8px rgba(233,201,135,.7)}
+.pn{font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:700;line-height:1;text-align:center}
+.plan.basic .pn{font-size:26px;color:var(--mu)}
+.pd{text-align:center;font-size:13.5px;line-height:1.4;color:var(--mu);margin:6px auto 14px;max-width:300px}
+.olist li.no{opacity:.5}
+.olist li.no i{background:rgba(255,143,163,.12);color:var(--red)}
+.olist li.no span{text-decoration:line-through;text-decoration-color:rgba(246,237,230,.35)}
+.plan .price{margin-top:16px;padding-top:16px}
+.plan.basic .price .big{color:var(--tx)}
+.plan.basic .price .big .v{font-size:58px}
+.btn.ghost{background:transparent;border:1.5px solid rgba(233,201,135,.55);color:var(--gold);box-shadow:none}
+.btn.ghost::after{display:none}
+.linkb{display:block;margin:14px auto 0;border:0;background:none;color:var(--mu);font-family:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.linkb b{color:var(--gold)}
+/* ===== roleta ===== */
+body.noscroll{overflow:hidden}
+.wm{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(8,5,5,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:wmIn .3s ease}
+@keyframes wmIn{from{opacity:0}to{opacity:1}}
+.wm-card{position:relative;width:100%;max-width:400px;max-height:100%;overflow-y:auto;background:linear-gradient(180deg,#241A16,#130C0B);border:1.5px solid rgba(233,201,135,.5);border-radius:28px;padding:22px 18px 20px;text-align:center;box-shadow:0 40px 80px -30px rgba(0,0,0,.9);animation:wmUp .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes wmUp{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.wm-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--mu);font-size:15px;cursor:pointer;font-family:inherit}
+.wm-k{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--gold)}
+.wm-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:33px;line-height:1.02;margin:8px 0 6px}
+.wm-card h3 em{font-style:italic;color:var(--rose)}
+.wm-s{font-size:14px;color:var(--mu);line-height:1.45;margin:0 auto 12px;max-width:300px}
+.wwrap{position:relative;width:min(76vw,290px);aspect-ratio:1;margin:14px auto 4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.wm-card.won .wwrap{width:min(46vw,170px)}
+.wm-card.won .whub{width:48px;height:48px;margin:-24px 0 0 -24px;font-size:16px}
+.wm-card.won .wpin{border-left-width:10px;border-right-width:10px;border-top-width:18px;top:-7px}
+.wheel{display:block;width:100%;height:100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.65))}
+.wpin{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:26px solid #F3DCA4;z-index:2;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.whub{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:3px solid #E9C987;background:radial-gradient(circle at 35% 30%,#3A2A26,#1A1311);color:var(--gold);font-family:inherit;font-weight:800;font-size:12.5px;letter-spacing:.08em;cursor:pointer;z-index:2;box-shadow:0 8px 20px -6px rgba(0,0,0,.8)}
+.whub[disabled]{cursor:default}
+.wl text{text-anchor:middle;font-family:'Manrope',system-ui,sans-serif;fill:#fff}
+.wl .we{font-size:19px}
+.wl .wa{font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.wl .wb{font-size:10px;font-weight:800;letter-spacing:.06em;opacity:.85}
+.wl.d text{fill:#F0D79C}
+.wm .btn{margin-top:14px}
+.wm-res{margin-top:6px;animation:wmUp .5s cubic-bezier(.2,.8,.2,1)}
+.wm-win{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--green)}
+.wm-res h4{font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;line-height:1;margin:4px 0 6px;color:var(--gold)}
+.wm-res p{font-size:14.5px;line-height:1.45;color:var(--mu)}
+.wm-res p b{color:var(--tx)}
+.wm-t{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--red)}
+.wm-t b{font-variant-numeric:tabular-nums}
+.conf{position:fixed;top:-24px;z-index:95;font-size:20px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(560deg)}}
 @media (max-width:370px){.cm{font-size:14.5px}.ab{font-size:16px}.brinde{font-size:28px}.btn{font-size:15.5px;gap:10px;padding-left:16px;padding-right:16px}.badge{font-size:11px;padding:6px 9px}.doc{width:116px}.doc b{font-size:15.5px}.yq-t{font-size:26px}.yb{font-size:14.5px}.cd .u{min-width:70px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
@@ -447,7 +499,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
 <!-- ===== O QUE VOCÊ RECEBE ===== -->
 <section class="pad kitsec">
   <div class="wrap reveal">
-    <p class="eyebrow">Todo lo que recibes hoy</p>
+    <p class="eyebrow">Todo lo que trae el combo completo</p>
     <h2 class="h2">El kit completo para <em>voltear la tortilla.</em></h2>
     <div class="items">
       <div class="it star"><span class="ic">🎬</span><div><span class="tg v">Videoclases</span><strong>El Método</strong><p>El paso a paso para darle la vuelta a la dinámica y que él vuelva a moverse.</p></div></div>
@@ -496,33 +548,58 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
     </div>
     <div class="ocard reveal" id="ocard">
       <div class="cdbox">
-        <p class="cd-t" id="cdT">Este precio desaparece en</p>
+        <p class="cd-t" id="cdT">Estos precios desaparecen en</p>
         <div class="cd" aria-live="off"><div class="u"><b data-mm>14</b><small>min</small></div><span class="sep">:</span><div class="u"><b data-ss>34</b><small>seg</small></div></div>
       </div>
       <img class="mini" onerror="emb(this)" src="src/img/capa.jpg" alt="El plan: videoclases, clases y bonos" width="1200" height="675" loading="lazy">
-      <p class="kit-t">Tu kit</p>
-      <ul class="olist">
-        <li><i>✓</i><span><b>El Método</b></span><span class="t">videoclases</span></li>
-        <li><i>✓</i><span><b>El Código de la Mujer Hipnótica</b></span><span class="t">bono</span></li>
-        <li><i>✓</i><span><b>Guion de la Reconquista</b></span></li>
-        <li><i>✓</i><span>Mensajes Magnéticos</span></li>
-        <li><i>✓</i><span>Plan de 7 Días de Inversión</span></li>
-        <li><i>✓</i><span>Scripts + Respuestas de Poder</span></li>
-        <li><i>✓</i><span>Control Emocional Femenino</span></li>
-        <li><i>✓</i><span>Diagnóstico Avanzado</span></li>
-        <li><i>✓</i><span><b>De regalo:</b> 5 guías (18 Disparadores de la Seducción, Que Te Extrañe, 17 Errores Fatales, Amor Eterno y Leer a un Hombre)</span></li>
-        <li><i>✓</i><span>Bono sorpresa 🤫</span></li>
-        <li><i>✓</i><span><b>Acceso de por vida</b></span></li>
-      </ul>
-      <div class="price pricepop" data-price id="oprice">
-        <p class="reveal-t">Tu precio hoy</p>
-        <div class="row1"><span>Antes <s class="strike">$97 USD</s></span><span class="off">72% OFF</span></div>
-        <div class="big"><span class="cu">$</span><span class="v">27</span><span class="d">USD</span></div>
-        <p class="note">pago único · <b>acceso para siempre</b></p>
-        <p class="why" data-why>¿Por qué tan barato? Es el precio que desbloqueó tu resultado. Cuando se acaba el tiempo, desaparece.</p>
+      <p class="kit-t" style="text-align:center">Elige tu plan</p>
+      <div class="plans">
+      <div class="plan best">
+        <span class="ribbon">⭐ La mejor opción</span>
+        <p class="pn">Combo Completo</p>
+        <p class="pd">Todo para que él vuelva a buscarte. Más rápido y acompañada.</p>
+        <ul class="olist">
+          <li><i>✓</i><span><b>El Método</b></span><span class="t">videoclases</span></li>
+          <li><i>✓</i><span><b>El Código de la Mujer Hipnótica</b></span><span class="t">bono</span></li>
+          <li><i>✓</i><span><b>Guion de la Reconquista</b></span></li>
+          <li><i>✓</i><span>Mensajes Magnéticos</span></li>
+          <li><i>✓</i><span>Plan de 7 Días de Inversión</span></li>
+          <li><i>✓</i><span>Scripts + Respuestas de Poder</span></li>
+          <li><i>✓</i><span>Control Emocional Femenino</span></li>
+          <li><i>✓</i><span>Diagnóstico Avanzado</span></li>
+          <li><i>✓</i><span><b>Grupo VIP de alumnas</b></span><span class="t">solo combo</span></li>
+          <li><i>✓</i><span><b>De regalo:</b> 5 guías (18 Disparadores de la Seducción, Que Te Extrañe, 17 Errores Fatales, Amor Eterno y Leer a un Hombre)</span></li>
+          <li><i>✓</i><span>Bono sorpresa 🤫</span></li>
+          <li><i>✓</i><span><b>Acceso de por vida</b></span></li>
+        </ul>
+        <div class="price pricepop" data-price="full" id="oprice">
+          <p class="reveal-t">Tu precio hoy</p>
+          <div class="row1"><span>Antes <s class="strike">$27 USD</s></span><span class="off">83% OFF</span></div>
+          <div class="big"><span class="cu">$</span><span class="v">4.70</span><span class="d">USD</span></div>
+          <p class="note">pago único · <b>acceso para siempre</b></p>
+          <p class="why" data-why>¿Por qué tan barato? Es el precio que desbloqueó tu resultado. Cuando se acaba el tiempo, desaparece.</p>
+        </div>
+        <a class="btn pulse" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout="full">Quiero el combo completo<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <span class="save" data-save>Hoy te ahorras $22.30 USD</span>
       </div>
-      <a class="btn pulse" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout>Quiero mi acceso ya<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <span class="save" data-save>Hoy te ahorras $70 USD</span>
+      <div class="plan basic">
+        <p class="pn">Plan Básico</p>
+        <p class="pd">Las clases del método. Suficiente para resolverlo.</p>
+        <ul class="olist">
+          <li><i>✓</i><span><b>El Método</b></span><span class="t">videoclases</span></li>
+          <li><i>✓</i><span><b>Acceso de por vida</b></span></li>
+          <li class="no"><i>✕</i><span>El Código de la Mujer Hipnótica</span></li>
+          <li class="no"><i>✕</i><span>Las 7 clases extra</span></li>
+          <li class="no"><i>✕</i><span>Grupo VIP de alumnas</span></li>
+          <li class="no"><i>✕</i><span>5 guías de regalo</span></li>
+        </ul>
+        <div class="price" data-price="basic">
+          <div class="big"><span class="cu">$</span><span class="v">2</span><span class="d">USD</span></div>
+          <p class="note">pago único</p>
+        </div>
+        <button class="btn ghost" type="button" data-basic>Quiero el plan básico</button>
+      </div>
+      </div>
       <div class="pay">
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Tarjeta de crédito o débito</span>
         <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Compra segura</span>
@@ -530,7 +607,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
       <div class="pix" data-pix>
         <p class="pix-t">Paga en 3 toques</p>
         <ol>
-          <li><b>1</b><span>Toca <strong>"Quiero mi acceso ya"</strong></span></li>
+          <li><b>1</b><span>Elige tu plan y <strong>toca el botón</strong></span></li>
           <li><b>2</b><span>Llena tus datos y paga con <strong>tu tarjeta</strong>. El cobro es en dólares y tu banco lo convierte a pesos solito.</span></li>
           <li><b>3</b><span>Y listo. <strong>El acceso te llega a tu correo.</strong></span></li>
         </ol>
@@ -578,6 +655,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
       <details><summary>¿Cómo lo recibo?<i>+</i></summary><p>Todo es digital. En cuanto se aprueba tu pago, el acceso te llega al correo. Con tarjeta, se aprueba en segundos.</p></details>
       <details><summary>¿Necesito mucho tiempo?<i>+</i></summary><p>No. Todo lo haces desde el celular, a tu ritmo. El acceso es tuyo para siempre.</p></details>
       <details><summary>¿Por qué el precio está en dólares?<i>+</i></summary><p>Porque el pago se procesa en una plataforma internacional segura. Pagas con tu tarjeta como en cualquier tienda en línea y tu banco lo convierte a pesos automáticamente.</p></details>
+      <details><summary>¿Cuál plan me conviene?<i>+</i></summary><p>El básico te da las clases del método y con eso ya puedes resolverlo. El combo trae todo: las 7 clases extra, el Código de la Mujer Hipnótica, los 5 regalos y el grupo VIP de alumnas. Si quieres ir más rápido y acompañada, ve por el combo.</p></details>
       <details><summary>¿Y si no me funciona?<i>+</i></summary><p>Tienes 30 días de garantía. Si pides tu reembolso dentro del plazo, te regresamos el 100% de tu dinero.</p></details>
     </div>
   </div>
@@ -588,11 +666,12 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
   <div class="wrap reveal">
     <p class="pre" id="finalPre">O sigues esperando a que te conteste…</p>
     <h2 class="q">…o haces que <em>él te espere a ti.</em></h2>
-    <div class="price" data-price>
-      <div class="row1"><span>Antes <s>$97 USD</s></span><span class="off">72% OFF</span></div>
-      <div class="big"><span class="cu">$</span><span class="v">27</span><span class="d">USD</span></div>
+    <div class="price" data-price="full">
+      <div class="row1"><span>Antes <s>$27 USD</s></span><span class="off">83% OFF</span></div>
+      <div class="big"><span class="cu">$</span><span class="v">4.70</span><span class="d">USD</span></div>
     </div>
-    <a class="btn pulse" id="ctaFinal" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout>Quiero mi acceso ya<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="btn pulse" id="ctaFinal" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout="full">Quiero el combo completo<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <button class="linkb" type="button" data-basic>o llévate el plan básico por <b>$2 USD</b></button>
     <div class="timer" data-timer>⏳ Desaparece en <b data-clock>14:34</b></div>
   </div>
 </section>
@@ -605,8 +684,25 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <div class="sticky-in">
-    <div class="pr"><s>$97 USD</s><strong data-sticky-price>$27 USD</strong><small data-sticky-clock>termina en 14:34</small></div>
-    <a class="btn" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout tabindex="-1">Lo quiero ya<span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <div class="pr"><s>$27 USD</s><strong data-sticky-price>$4.70 USD</strong><small data-sticky-clock>termina en 14:34</small></div>
+    <a class="btn" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout="full" tabindex="-1">Lo quiero ya<span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+</div>
+<div class="wm" id="wheelM" role="dialog" aria-modal="true" aria-labelledby="wmT" hidden>
+  <div class="wm-card">
+    <button class="wm-x" type="button" id="wmX" aria-label="Cerrar">✕</button>
+    <p class="wm-k">🎁 Giro gratis</p>
+    <h3 id="wmT">¡Espera! <em>Gira la ruleta</em> y gana un premio</h3>
+    <p class="wm-s" id="wmS">Por elegir el Plan Básico tienes un giro. Lo que te salga, se suma a tu compra.</p>
+    <div class="wwrap"><span class="wpin" aria-hidden="true"></span><svg class="wheel" id="wheel" viewBox="0 0 300 300" aria-hidden="true"></svg><button class="whub" type="button" id="spinHub">GIRAR</button></div>
+    <button class="btn pulse" type="button" id="spinBtn">Girar la ruleta 🎡</button>
+    <div class="wm-res" id="wmRes" hidden>
+      <p class="wm-win">🎉 ¡Ganaste!</p>
+      <h4>+3 clases bonus</h4>
+      <p id="wmPrice">Se suman a tu <b>Plan Básico</b>. Todo por <b>$2 USD</b>.</p>
+      <a class="btn pulse" href="https://pay.cakto.com.br/fngyby6" data-checkout="basic">Reclamar mi premio<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <p class="wm-t">⏳ Tu premio se guarda por <b data-clock>14:34</b></p>
+    </div>
   </div>
 </div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Captura ampliada"><img src="data:," alt=""><button type="button" aria-label="Cerrar">✕</button></div>
@@ -615,17 +711,20 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
 (function(){
   'use strict';
   /* ============ CONFIGURAÇÃO (versão México) ============
-     PRECO / PRECO_CHEIO / MOEDA: o que aparece na página e vai pro Pixel.
-       Mudou aqui, muda na página toda (preço, riscado, % OFF, barra fixa e "te ahorras").
-       Tem que bater com o valor do checkout (hoje: USD 27).
-     CHECKOUT: link da oferta (Cakto internacional, em dólar).
+     PLANOS: os 2 planos da página. Mudou preço ou link aqui, muda na página toda
+       (preços, riscado, % OFF, barra fixa, "te ahorras", roleta e Pixel).
+       full  = Combo Completo (botão principal, barra fixa e final)
+       basic = Plano Básico (abre a roleta antes de ir pro checkout)
+       antes = preço riscado do combo.
+     Os valores têm que bater com os checkouts da Cakto (hoje: USD 4.70 e USD 2.00).
      DURACAO: tempo da primeira contagem (14:34).
      EXTRA_MIN: minutos que libera quando o tempo zera. A compra nunca fecha. */
-  var CHECKOUT = 'https://pay.cakto.com.br/exox5iw_1409006';
+  var PLANOS = {
+    full:  {nome:'Combo Completo', preco:4.70, antes:27, checkout:'https://pay.cakto.com.br/exox5iw_1409006'},
+    basic: {nome:'Plan Basico',    preco:2,              checkout:'https://pay.cakto.com.br/fngyby6'}
+  };
   var DURACAO = 14 * 60 + 34;
   var EXTRA_MIN = 10;
-  var PRECO = 27;
-  var PRECO_CHEIO = 97;
   var MOEDA = 'USD';
 
   document.documentElement.className+=' js';
@@ -642,22 +741,26 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
     if(!params||!location.search)return href;
     try{var u=new URL(href);params.forEach(function(v,k){if(k!=='d'&&!u.searchParams.has(k))u.searchParams.set(k,v)});return u.href}catch(e){return href}
   }
-  function setCheckout(href){all('a[data-checkout]').forEach(function(a){a.href=withUtm(href)})}
-  setCheckout(CHECKOUT);
+  function plano(a){return PLANOS[a.getAttribute('data-checkout')]||PLANOS.full}
+  all('a[data-checkout]').forEach(function(a){a.href=withUtm(plano(a).checkout)});
 
   /* preços da página saem da configuração lá de cima */
-  function money(n){return '$'+n+' '+MOEDA}
+  function fmt(n){return (Math.round(n*100)%100)?n.toFixed(2):String(Math.round(n))}
+  function money(n){return '$'+fmt(n)+' '+MOEDA}
   (function(){
-    var off=Math.round((1-PRECO/PRECO_CHEIO)*100)+'% OFF';
+    var F=PLANOS.full,off=Math.round((1-F.preco/F.antes)*100)+'% OFF';
     all('[data-price]').forEach(function(pr){
-      var v=pr.querySelector('.v');if(v)v.textContent=PRECO;
+      var p=PLANOS[pr.getAttribute('data-price')]||F;
+      var v=pr.querySelector('.v');if(v)v.textContent=fmt(p.preco);
       var d=pr.querySelector('.d');if(d)d.textContent=MOEDA;
-      var s=pr.querySelector('s');if(s)s.textContent=money(PRECO_CHEIO);
+      var s=pr.querySelector('s');if(s&&p.antes)s.textContent=money(p.antes);
       var o=pr.querySelector('.off');if(o)o.textContent=off;
     });
-    var sp=document.querySelector('[data-sticky-price]');if(sp)sp.textContent=money(PRECO);
-    var ss=document.querySelector('.sticky .pr s');if(ss)ss.textContent=money(PRECO_CHEIO);
-    var sv=document.querySelector('[data-save]');if(sv)sv.textContent='Hoy te ahorras '+money(PRECO_CHEIO-PRECO);
+    var sp=document.querySelector('[data-sticky-price]');if(sp)sp.textContent=money(F.preco);
+    var ss=document.querySelector('.sticky .pr s');if(ss)ss.textContent=money(F.antes);
+    var sv=document.querySelector('[data-save]');if(sv)sv.textContent='Hoy te ahorras '+money(F.antes-F.preco);
+    all('.linkb b').forEach(function(b){b.textContent=money(PLANOS.basic.preco)});
+    var wr=$('wmPrice');if(wr)wr.innerHTML='Se suman a tu <b>Plan Básico</b>. Todo por <b>'+money(PLANOS.basic.preco)+'</b>.';
   })();
 
   /* personalização com o resultado do teste */
@@ -712,18 +815,80 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
   tick();
 
   /* Pixel: viu a oferta e tocou pra comprar (a compra em si é marcada no checkout) */
-  function preco(){return PRECO}
-  try{if(typeof fbq==='function')fbq('track','ViewContent',{content_name:'Plano 7 dias',value:preco(),currency:MOEDA})}catch(e){}
+  try{if(typeof fbq==='function')fbq('track','ViewContent',{content_name:PLANOS.full.nome,value:PLANOS.full.preco,currency:MOEDA})}catch(e){}
   var icSent=false;
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[data-checkout]'):null;
     if(!a||!a.getAttribute('href')||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
     var href=a.href,gone=false;
     function go(){if(gone)return;gone=true;location.href=href}
-    try{if(!icSent&&typeof fbq==='function'){icSent=true;fbq('track','InitiateCheckout',{content_name:'Plano 7 dias',value:preco(),currency:MOEDA});e.preventDefault();setTimeout(go,250)}}catch(x){}
+    try{if(!icSent&&typeof fbq==='function'){icSent=true;fbq('track','InitiateCheckout',{content_name:plano(a).nome,value:plano(a).preco,currency:MOEDA});e.preventDefault();setTimeout(go,250)}}catch(x){}
   });
   /* voltou da Cakto pelo botão de voltar: o próximo clique em comprar conta de novo */
   window.addEventListener('pageshow',function(e){if(e.persisted)icSent=false});
+
+  /* ===== roleta do plano básico =====
+     Ela toca no plano básico, abre a roleta. A roleta SEMPRE para em "+3 clases bonus".
+     Gira uma vez só: se ela fechar e tocar de novo, já aparece o prêmio que ganhou. */
+  var WM=$('wheelM'),WH=$('wheel'),spinning=false,lastFocus=null;
+  var SL=[
+    {e:'🎁',a:'+3 CLASES',b:'BONUS',win:1},{e:'💸',a:'40% OFF',b:'COMBO'},{e:'📞',a:'LLAMADA',b:'CON ELISA'},{e:'💬',a:'ATENCIÓN',b:'ESPECIAL'},
+    {e:'🎁',a:'+3 CLASES',b:'BONUS',win:1},{e:'💸',a:'40% OFF',b:'COMBO'},{e:'📞',a:'LLAMADA',b:'CON ELISA'},{e:'💬',a:'ATENCIÓN',b:'ESPECIAL'}
+  ];
+  (function(){
+    var n=SL.length,r=146,h='';
+    function pt(deg){var t=(deg-90)*Math.PI/180;return (150+r*Math.cos(t)).toFixed(2)+' '+(150+r*Math.sin(t)).toFixed(2)}
+    for(var i=0;i<n;i++){
+      var a0=(i-.5)*360/n,a1=(i+.5)*360/n;
+      h+='<path d="M150 150 L'+pt(a0)+' A'+r+' '+r+' 0 0 1 '+pt(a1)+' Z" fill="'+(i%2?'#2A1D1A':'url(#wg)')+'" stroke="rgba(233,201,135,.6)" stroke-width="1.5"/>';
+      h+='<g class="wl'+(i%2?' d':'')+'" transform="rotate('+(i*360/n)+' 150 150)"><text class="we" x="150" y="36">'+SL[i].e+'</text><text class="wa" x="150" y="57">'+SL[i].a+'</text><text class="wb" x="150" y="71">'+SL[i].b+'</text></g>';
+    }
+    WH.innerHTML='<defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E48AA5"/><stop offset="1" stop-color="#9C3F63"/></linearGradient></defs>'+h+
+      '<circle cx="150" cy="150" r="146" fill="none" stroke="#E9C987" stroke-width="4"/>';
+  })();
+  function showWin(instant){
+    $('spinBtn').hidden=true;$('spinHub').disabled=true;$('spinHub').textContent='🎉';
+    $('wmT').innerHTML='¡Felicidades! <em>Te tocó premio</em>';
+    $('wmS').textContent='Ya giraste. Esto es lo que ganaste:';
+    var res=$('wmRes'),card=WM.querySelector('.wm-card');res.hidden=false;if(instant){res.style.animation='none';card.style.transition='none'}
+    setTimeout(function(){card.classList.add('won')},instant?0:700);
+    setTimeout(function(){try{res.querySelector('a').focus({preventScroll:true})}catch(e){}},instant?0:350);
+  }
+  function confetti(){
+    if(reduce)return;
+    var em=['🎉','✨','💖','⭐'];
+    for(var i=0;i<26;i++){var c=el('span','conf');c.textContent=em[i%em.length];c.style.left=(Math.random()*100)+'vw';
+      c.style.animationDuration=(2.2+Math.random()*1.6)+'s';c.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(c);
+      (function(x){setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},4600)})(c)}
+  }
+  function spin(){
+    if(spinning||store.get('pif_ruleta')==='1')return;spinning=true;
+    $('spinBtn').disabled=true;$('spinHub').disabled=true;
+    var wins=[],i;for(i=0;i<SL.length;i++)if(SL[i].win)wins.push(i);
+    var t=wins[Math.floor(Math.random()*wins.length)],jit=Math.random()*24-12,dur=reduce?1.2:5.4;
+    WH.style.transition='transform '+dur+'s cubic-bezier(.12,.62,.08,1)';
+    WH.style.transform='rotate('+(360*7-t*360/SL.length+jit)+'deg)';
+    setTimeout(function(){
+      spinning=false;store.set('pif_ruleta','1');
+      try{if(navigator.vibrate)navigator.vibrate([30,60,30])}catch(e){}
+      confetti();showWin(false);
+    },dur*1000+150);
+  }
+  function openWheel(){
+    lastFocus=document.activeElement;WM.hidden=false;document.body.classList.add('noscroll');
+    if(store.get('pif_ruleta')==='1'){WH.style.transition='none';WH.style.transform='rotate(0deg)';showWin(true)}
+    else setTimeout(function(){try{$('spinBtn').focus({preventScroll:true})}catch(e){}},50);
+  }
+  function closeWheel(){
+    if(spinning)return;WM.hidden=true;document.body.classList.remove('noscroll');
+    try{if(lastFocus)lastFocus.focus({preventScroll:true})}catch(e){}
+  }
+  all('[data-basic]').forEach(function(b){b.addEventListener('click',openWheel)});
+  $('spinBtn').addEventListener('click',spin);
+  $('spinHub').addEventListener('click',spin);
+  $('wmX').addEventListener('click',closeWheel);
+  WM.addEventListener('click',function(e){if(e.target===WM)closeWheel()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!WM.hidden)closeWheel()});
 
   /* vídeo: some enquanto não tiver o código do player */
   if(!$('vslBox').querySelector('*'))$('vslSec').hidden=true;
@@ -797,7 +962,7 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
   $('cta1').addEventListener('click',goOffer);
   all('a[data-jump]').forEach(function(a){a.addEventListener('click',goOffer)});
 
-  /* revelação do preço: risca o preço cheio e mostra o PRECO quando ela chega nele */
+  /* revelação do preço do combo: risca o "antes" e mostra o preço quando ela chega nele */
   var op=$('oprice'),seenOffer=false;
   function popPrice(){op.classList.add('on');seenOffer=true;upd()}
   if('IntersectionObserver' in window){
