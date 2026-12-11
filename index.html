@@ -34,6 +34,17 @@ a,button{font-family:inherit;touch-action:manipulation}
   radial-gradient(50% 30% at 100% 18%, rgba(233,201,135,.14), transparent 70%),
   radial-gradient(70% 30% at 50% 100%, rgba(181,87,122,.16), transparent 70%)}
 .wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:0 20px}
+/* ===== Navidad ===== */
+.noxmas .xm{display:none!important}
+html:not(.noxmas) .xn{display:none!important}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);filter:none;will-change:transform;animation:snowf var(--d) linear var(--l) infinite}
+@keyframes snowf{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--w),var(--h),0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+.xsnow{position:fixed;inset:0;z-index:0;pointer-events:none}
+.xteaser{margin-top:12px;font-size:13px;font-weight:700;color:var(--gold)}
+
 
 /* hero */
 .hero{padding:22px 0 30px;text-align:center}
@@ -98,16 +109,22 @@ h1 em{display:block;font-style:italic;color:var(--rose);margin-top:4px}
 @media (max-width:370px){.btn{font-size:15.5px;gap:10px;padding-left:16px;padding-right:16px}.pc b{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.m,.seen{opacity:1;transform:none}.m.typing i,.dd i{animation-duration:1.2s!important;animation-iteration-count:infinite!important}.m.typing i:nth-child(2),.dd i:nth-child(2){animation-delay:.2s!important}.m.typing i:nth-child(3),.dd i:nth-child(3){animation-delay:.4s!important}}
 </style>
+<script>/* NAVIDAD: a oferta de Natal vale até aqui (hora da Cidade do México).
+   Depois disso, o funil volta sozinho pra versão normal. */
+window.NAVIDAD_FIN='2026-12-25T00:00:00-06:00';try{if(Date.now()>=Date.parse(window.NAVIDAD_FIN))document.documentElement.className+=' noxmas'}catch(e){}</script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2212006799754911&amp;ev=PageView&amp;noscript=1"></noscript>
 <div class="glow" aria-hidden="true"></div>
+<div class="xsnow xm" aria-hidden="true"><div class="snow xm" aria-hidden="true"><i style="--x:4%;--s:4px;--o:0.55;--d:11s;--l:-2s;--w:18px;--h:900px"></i><i style="--x:13%;--s:3px;--o:0.40;--d:14s;--l:-9s;--w:-14px;--h:900px"></i><i style="--x:22%;--s:5px;--o:0.50;--d:12s;--l:-5s;--w:22px;--h:900px"></i><i style="--x:31%;--s:3px;--o:0.35;--d:16s;--l:-12s;--w:10px;--h:900px"></i><i style="--x:40%;--s:4px;--o:0.50;--d:13s;--l:-1s;--w:-20px;--h:900px"></i><i style="--x:49%;--s:3px;--o:0.40;--d:15s;--l:-7s;--w:16px;--h:900px"></i><i style="--x:58%;--s:5px;--o:0.45;--d:12s;--l:-10s;--w:-12px;--h:900px"></i><i style="--x:67%;--s:3px;--o:0.35;--d:17s;--l:-3s;--w:20px;--h:900px"></i><i style="--x:76%;--s:4px;--o:0.50;--d:13s;--l:-8s;--w:-16px;--h:900px"></i><i style="--x:85%;--s:3px;--o:0.40;--d:15s;--l:-4s;--w:12px;--h:900px"></i><i style="--x:93%;--s:5px;--o:0.50;--d:12s;--l:-11s;--w:-18px;--h:900px"></i><i style="--x:98%;--s:3px;--o:0.35;--d:16s;--l:-6s;--w:8px;--h:900px"></i></div></div>
 
 <div class="wrap">
   <section class="hero">
-    <span class="tag"><i></i>Test gratis · 2 minutos</span>
-    <h1>Deja de perseguirlo. <em>Haz que él te busque.</em></h1>
-    <p class="lead">Cada vez que insistes, él se relaja. <b>Descubre tu patrón en 2 minutos.</b></p>
+    <span class="tag"><i></i><span class="xm">🎄 Especial de Navidad · Test gratis</span><span class="xn">Test gratis · 2 minutos</span></span>
+    <h1 class="xm">¿De verdad vas a pasar esta Navidad <em>sin él?</em></h1>
+    <h1 class="xn">Deja de perseguirlo. <em>Haz que él te busque.</em></h1>
+    <p class="lead xm">Deja de perseguirlo y haz que él te busque. <b>Descubre tu patrón en 2 minutos.</b></p>
+    <p class="lead xn">Cada vez que insistes, él se relaja. <b>Descubre tu patrón en 2 minutos.</b></p>
 
     <span class="scene-h">cuando se voltea la tortilla ↓</span>
     <div class="phone" aria-label="Escena ilustrativa de una conversación">
@@ -125,6 +142,7 @@ h1 em{display:block;font-style:italic;color:var(--rose);margin-top:4px}
 
     <a class="btn" id="cta1" href="quiz2.html" data-next>Quiero voltear la jugada<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <div class="micro"><span><i>✓</i>4 preguntas</span><span><i>✓</i>2 minutos</span><span><i>✓</i>resultado al instante</span></div>
+    <p class="xteaser xm">🎁 Al final te espera la oferta de Navidad</p>
     <div class="proof"><span class="avs" aria-hidden="true"><i>J</i><i>M</i><i>A</i><i>C</i></span><p><b>+127 mujeres</b> hicieron este test<br>en las últimas 24 h</p></div>
   </section>
 </div>
