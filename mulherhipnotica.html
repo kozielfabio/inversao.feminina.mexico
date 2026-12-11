@@ -35,6 +35,35 @@ img{display:block;max-width:100%;height:auto}
 a,button{font-family:inherit;touch-action:manipulation}
 [hidden]{display:none!important}
 .wrap{max-width:480px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+/* ===== Navidad ===== */
+.noxmas .xm{display:none!important}
+html:not(.noxmas) .xn{display:none!important}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);filter:none;will-change:transform;animation:snowf var(--d) linear var(--l) infinite}
+@keyframes snowf{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(var(--w),var(--h),0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+
+.hero{position:relative}
+.timer b{white-space:nowrap}
+.hero-off .snow i{animation-play-state:paused}
+.tbar .xm{color:#fff}
+.xres{display:inline-flex;align-items:center;gap:7px;margin:14px auto 0;padding:8px 14px;border-radius:99px;background:rgba(127,211,160,.1);border:1px solid rgba(127,211,160,.35);color:#CFF3DC;font-size:13.5px;font-weight:700;line-height:1.25}
+.xres b{color:#fff}
+.xdays{margin:10px auto 0;font-size:13.5px;font-weight:700;color:var(--gold);max-width:340px}
+.xmsec{background:radial-gradient(70% 45% at 50% 0%, rgba(201,60,80,.16), transparent 72%)}
+.xm2{display:grid;gap:10px;margin:18px 0 4px}
+.xc{border-radius:18px;padding:15px 16px;border:1px solid var(--line);background:var(--card);text-align:left}
+.xc small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-bottom:7px}
+.xc p{font-size:15px;line-height:1.5;color:var(--mu)}
+.xc.bad small{color:var(--red)}
+.xc.good{border-color:rgba(127,211,160,.4);background:linear-gradient(180deg,rgba(127,211,160,.08),rgba(127,211,160,.02)),var(--card)}
+.xc.good small{color:var(--green)}
+.xc.good p{color:var(--tx)}
+.xmsec .xres{display:flex;width:fit-content}
+html:not(.noxmas) .cd .u{min-width:0;flex:1 1 0;max-width:76px;padding:9px 4px 7px}
+html:not(.noxmas) .cd .sep{font-size:24px}
+html:not(.noxmas) .cd{gap:5px}
+
 section{position:relative;overflow:hidden}
 .pad{padding:58px 0}
 .eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:10px}
@@ -378,19 +407,25 @@ function emb(i){if(i.__e)return;var k=(i.getAttribute('src')||'').split('/').pop
   i.__e=1;if(D[k])i.src=D[k];else{var f=i.closest&&i.closest('figure');(f||i).style.display='none'}}
 document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];window.__q=[];q.forEach(emb)});
 </script>
+<script>/* NAVIDAD: a oferta de Natal vale até aqui (hora da Cidade do México).
+   Depois disso, o funil volta sozinho pra versão normal. */
+window.NAVIDAD_FIN='2026-12-25T00:00:00-06:00';try{if(Date.now()>=Date.parse(window.NAVIDAD_FIN))document.documentElement.className+=' noxmas'}catch(e){}</script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2212006799754911&amp;ev=PageView&amp;noscript=1"></noscript>
 
-<div class="tbar" id="tbar"><span id="tbarTxt">⏳ Tu precio especial termina en</span> <b data-clock>14:34</b></div>
+<div class="tbar" id="tbar"><span id="tbarTxt"><span class="xm">🎄 La oferta de Navidad termina en</span><span class="xn">⏳ Tu precio especial termina en</span></span> <b data-clock>14:34</b></div>
 
 <!-- ===== HERO ===== -->
 <section class="hero">
+  <div class="snow xm" aria-hidden="true"><i style="--x:4%;--s:4px;--o:0.55;--d:11s;--l:-2s;--w:18px;--h:900px"></i><i style="--x:13%;--s:3px;--o:0.40;--d:14s;--l:-9s;--w:-14px;--h:900px"></i><i style="--x:22%;--s:5px;--o:0.50;--d:12s;--l:-5s;--w:22px;--h:900px"></i><i style="--x:31%;--s:3px;--o:0.35;--d:16s;--l:-12s;--w:10px;--h:900px"></i><i style="--x:40%;--s:4px;--o:0.50;--d:13s;--l:-1s;--w:-20px;--h:900px"></i><i style="--x:49%;--s:3px;--o:0.40;--d:15s;--l:-7s;--w:16px;--h:900px"></i><i style="--x:58%;--s:5px;--o:0.45;--d:12s;--l:-10s;--w:-12px;--h:900px"></i><i style="--x:67%;--s:3px;--o:0.35;--d:17s;--l:-3s;--w:20px;--h:900px"></i><i style="--x:76%;--s:4px;--o:0.50;--d:13s;--l:-8s;--w:-16px;--h:900px"></i><i style="--x:85%;--s:3px;--o:0.40;--d:15s;--l:-4s;--w:12px;--h:900px"></i><i style="--x:93%;--s:5px;--o:0.50;--d:12s;--l:-11s;--w:-18px;--h:900px"></i><i style="--x:98%;--s:3px;--o:0.35;--d:16s;--l:-6s;--w:8px;--h:900px"></i></div>
   <div class="wrap">
-    <div class="pill"><b></b><span id="heroPillTxt">Desbloqueado por tu resultado</span></div>
-    <span class="hand" id="heroHand">lee esto hasta el final</span>
-    <h1>El plan de 7 días para que él <em>vuelva a buscarte.</em></h1>
+    <div class="pill"><b></b><span id="heroPillTxt"><span class="xm">🎄 Oferta de Navidad desbloqueada</span><span class="xn">Desbloqueado por tu resultado</span></span></div>
+    <span class="hand" id="heroHand"><span class="xm">¿de verdad vas a pasar esta Navidad sin él?</span><span class="xn">lee esto hasta el final</span></span>
+    <h1>El plan de 7 días para que él <em>vuelva a buscarte<span class="xm"> antes de Navidad</span>.</em></h1>
     <p class="sub">Sin rogarle. Sin jueguitos. Sin mandarle mensajes de madrugada.</p>
+    <p class="xres xm">⚡ <span><b>Resultados en hasta 7 días.</b> El promedio de nuestras alumnas.</span></p>
+    <p class="xdays xm" id="xDays">Si empiezas hoy, terminas el plan antes de Nochebuena.</p>
 
     <div class="kit" aria-hidden="true">
       <div class="doc d1"><small>Clase 01</small><b>Guion de la Reconquista</b><span class="ln"></span><span class="ln s"></span><span class="ln"></span><em>CLASE</em></div>
@@ -500,18 +535,32 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
   </div>
 </section>
 
+<!-- ===== NATAL (some sozinho depois do Natal) ===== -->
+<section class="pad xmsec xm">
+  <div class="wrap reveal">
+    <p class="eyebrow c" data-xfaltan>🎄 Faltan pocos días para Nochebuena</p>
+    <h2 class="h2 c">¿De verdad vas a pasar esta Navidad <em>sin él?</em></h2>
+    <div class="xm2">
+      <div class="xc bad"><small>Si sigues igual</small><p>Cenas con tu familia con el celular en la mano. Revisas si se conectó. A las 12 le mandas tú el "Feliz Navidad". Y te contesta al otro día.</p></div>
+      <div class="xc good"><small>Si empiezas hoy</small><p>Llegas a Nochebuena tranquila y en tu lugar. Y esta vez, el que no se aguanta las ganas de escribirte es él.</p></div>
+    </div>
+    <p class="xres">⚡ <span><b>Resultados en hasta 7 días.</b> El promedio de nuestras alumnas.</span></p>
+  </div>
+</section>
+
 <!-- ===== OFERTA ===== -->
 <section class="offer pad" id="offer">
   <div class="wrap">
     <div class="reveal">
-      <p class="eyebrow c">Desbloqueado por tu resultado</p>
-      <h2 class="h2">No estás comprando un curso. <em>Estás comprando el fin de la espera.</em></h2>
+      <p class="eyebrow c"><span class="xm">🎄 Oferta de Navidad</span><span class="xn">Desbloqueado por tu resultado</span></p>
+      <h2 class="h2 xm">Esta Navidad no la pasas <em>esperando su mensaje.</em></h2>
+      <h2 class="h2 xn">No estás comprando un curso. <em>Estás comprando el fin de la espera.</em></h2>
       <div class="forpat" id="forPat" hidden><small>Tu resultado</small><b></b><span></span><em>Este plan está hecho para desactivar justo eso.</em></div>
     </div>
     <div class="ocard reveal" id="ocard">
       <div class="cdbox">
-        <p class="cd-t" id="cdT">Estos precios desaparecen en</p>
-        <div class="cd" aria-live="off"><div class="u"><b data-mm>14</b><small>min</small></div><span class="sep">:</span><div class="u"><b data-ss>34</b><small>seg</small></div></div>
+        <p class="cd-t" id="cdT"><span class="xm">La oferta de Navidad termina en</span><span class="xn">Estos precios desaparecen en</span></p>
+        <div class="cd" aria-live="off"><div class="u xm" data-dbox><b data-dd>13</b><small>días</small></div><span class="sep xm" data-dsep>:</span><div class="u xm"><b data-hh>00</b><small>horas</small></div><span class="sep xm">:</span><div class="u"><b data-mm>14</b><small>min</small></div><span class="sep">:</span><div class="u"><b data-ss>34</b><small>seg</small></div></div>
       </div>
       <img class="mini" onerror="emb(this)" src="src/img/capa.jpg" alt="El plan: videoclases, clases y bonos" width="1200" height="675" loading="lazy" decoding="async">
       <p class="kit-t" style="text-align:center">Elige tu plan 👇</p>
@@ -535,15 +584,15 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
           <li><i>✓</i><span><b>Acceso de por vida</b></span></li>
         </ul>
         <div class="price pricepop" data-price="full" id="oprice">
-          <p class="reveal-t">Tu precio hoy</p>
-          <div class="row1"><span>Antes <s class="strike">$699 MXN</s></span><span class="off">79% OFF</span></div>
-          <div class="big"><span class="cu">$</span><span class="v">146</span><span class="d">MXN</span></div>
+          <p class="reveal-t"><span class="xm">🎄 Tu precio de Navidad</span><span class="xn">Tu precio hoy</span></p>
+          <div class="row1"><span>Antes <s class="strike">$350 MXN</s></span><span class="off">58% OFF</span></div>
+          <div class="big"><span class="cu">$</span><span class="v">147</span><span class="d">MXN</span></div>
           <p class="note">pago único · IVA incluido<br><b>acceso para siempre</b></p>
-          <p class="why" data-why>¿Por qué tan barato? Es el precio que desbloqueó tu resultado. Cuando se acaba el tiempo, desaparece.</p>
+          <p class="why" data-why><span class="xm">¿Por qué tan barato? Es nuestro precio de Navidad. El 24 a medianoche, se acaba.</span><span class="xn">¿Por qué tan barato? Es el precio que desbloqueó tu resultado. Cuando se acaba el tiempo, desaparece.</span></p>
         </div>
         <a class="btn pulse" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout="full">Quiero el combo completo<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-        <span class="save" data-save>Hoy te ahorras $553 MXN</span>
-        <div class="trust"><span>🔒 Pago seguro</span><span>⚡ Acceso inmediato</span><span>🛡️ Garantía 30 días</span></div>
+        <span class="save" data-save>Hoy te ahorras $203 MXN</span>
+        <div class="trust"><span class="xm">⚡ Resultados en hasta 7 días</span><span>🔒 Pago seguro</span><span>⚡ Acceso inmediato</span><span>🛡️ Garantía 30 días</span></div>
       </div>
       <div class="plan basic">
         <p class="pn">Plan Básico</p>
@@ -576,7 +625,7 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
           <li><b>3</b><span>Y listo. <strong>El acceso te llega a tu correo.</strong></span></li>
         </ol>
       </div>
-      <p class="warn" data-warn>Aprovéchalo ahorita, mientras el reloj sigue corriendo.</p>
+      <p class="warn" data-warn><span class="xm">La Navidad no espera. Esta oferta tampoco.</span><span class="xn">Aprovéchalo ahorita, mientras el reloj sigue corriendo.</span></p>
     </div>
     <div class="gtee reveal">
       <span class="gseal" role="img" aria-label="Garantía de 30 días"><b>30</b><small>días</small></span>
@@ -613,7 +662,8 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
     <p class="eyebrow">Dudas rápidas</p>
     <h2 class="h2">Pregúntame lo que quieras, <em>amiga.</em></h2>
     <div class="faq">
-      <details><summary>¿Por qué un precio tan bajo por todo esto?<i>+</i></summary><p>Porque es el precio que desbloqueó tu resultado, para que más mujeres logren salir de este patrón. Es por tiempo limitado: cuando se acaba el tiempo, desaparece.</p></details>
+      <details><summary>¿Por qué un precio tan bajo por todo esto?<i>+</i></summary><p><span class="xm">Porque es nuestra oferta de Navidad: queremos que más mujeres lleguen a estas fechas fuera de este patrón. Termina el 24 de diciembre a medianoche (hora de la CDMX).</span><span class="xn">Porque es el precio que desbloqueó tu resultado, para que más mujeres logren salir de este patrón. Es por tiempo limitado: cuando se acaba el tiempo, desaparece.</span></p></details>
+      <details><summary>¿En cuánto tiempo veo resultados?<i>+</i></summary><p>En hasta 7 días. Es el promedio de nuestras alumnas siguiendo el Plan de 7 Días de Inversión.<span class="xm"> Si empiezas hoy, llegas a Nochebuena siendo otra.</span></p></details>
       <details><summary>¿Funciona si ya terminamos?<i>+</i></summary><p>Sí. Hay una clase hecha nada más para eso: el Guion de la Reconquista. El plan trabaja el patrón que lo alejó, porque eso es lo que tiene que cambiar para que la historia tenga otro final.</p></details>
       <details><summary>¿Voy a tener que hacerle jueguitos o ignorarlo?<i>+</i></summary><p>No. No vas a desaparecer a propósito ni hacer como que no te importa. Vas a dejar de entregarlo todo antes de tiempo. Y eso lo haces siendo tú misma.</p></details>
       <details><summary>¿Cómo lo recibo?<i>+</i></summary><p>Todo es digital. En cuanto se aprueba tu pago, el acceso te llega al correo. Con tarjeta, se aprueba en segundos. Con OXXO o SPEI, en cuanto se confirma tu pago.</p></details>
@@ -628,15 +678,15 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
 <!-- ===== FINAL ===== -->
 <section class="final" id="final">
   <div class="wrap reveal">
-    <p class="pre" id="finalPre">O sigues esperando a que te conteste…</p>
+    <p class="pre" id="finalPre"><span class="xm">Puedes pasar esta Navidad esperando su mensaje…</span><span class="xn">O sigues esperando a que te conteste…</span></p>
     <h2 class="q">…o haces que <em>él te espere a ti.</em></h2>
     <div class="price" data-price="full">
-      <div class="row1"><span>Antes <s>$699 MXN</s></span><span class="off">79% OFF</span></div>
-      <div class="big"><span class="cu">$</span><span class="v">146</span><span class="d">MXN</span></div>
+      <div class="row1"><span>Antes <s>$350 MXN</s></span><span class="off">58% OFF</span></div>
+      <div class="big"><span class="cu">$</span><span class="v">147</span><span class="d">MXN</span></div>
     </div>
     <a class="btn pulse" id="ctaFinal" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout="full">Quiero el combo completo<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <button class="linkb" type="button" data-basic>o llévate el plan básico por <b>$77 MXN</b></button>
-    <div class="timer" data-timer>⏳ Desaparece en <b data-clock>14:34</b></div>
+    <div class="timer" data-timer><span class="xm">🎄 Se acaba en</span><span class="xn">⏳ Desaparece en</span> <b data-clock>14:34</b></div>
   </div>
 </section>
 
@@ -648,7 +698,7 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <div class="sticky-in">
-    <div class="pr"><s>$699 MXN</s><strong data-sticky-price>$146 MXN</strong><small data-sticky-clock>termina en 14:34</small></div>
+    <div class="pr"><s>$350 MXN</s><strong data-sticky-price>$147 MXN</strong><small data-sticky-clock>termina en 14:34</small></div>
     <a class="btn" href="https://pay.cakto.com.br/exox5iw_1409006" data-checkout="full" tabindex="-1">Lo quiero ya<span class="arr"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   </div>
 </div>
@@ -666,7 +716,7 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
       <h4>+3 clases bonus</h4>
       <p id="wmPrice">Se suman a tu <b>Plan Básico</b>. Todo por <b>$77 MXN</b>.</p>
       <a class="btn pulse" href="https://pay.cakto.com.br/fngyby6" data-checkout="basic">Reclamar mi premio<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <p class="wm-t">⏳ Tu premio se guarda por <b data-clock>14:34</b></p>
+      <p class="wm-t"><span class="xm">🎄 Válido hasta Nochebuena:</span><span class="xn">⏳ Tu premio se guarda por</span> <b data-clock>14:34</b></p>
     </div>
   </div>
 </div>
@@ -683,12 +733,13 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
        antes = preço riscado do combo.
      preco = TOTAL em pesos que a cliente vê no checkout da Cakto com México
        (produto + tarifa de servicio + IVA). Na Cakto o produto continua em dólar:
-       USD 4.70 → ~MXN 146  |  USD 2.00 → ~MXN 77.
+       USD 4.70 → ~MXN 147  |  USD 2.00 → ~MXN 77.
+     antes = preço riscado (oferta de Natal: de $350 por $147).
        Se o total do checkout mudar (câmbio), atualiza aqui.
      DURACAO: tempo da primeira contagem (14:34).
      EXTRA_MIN: minutos que libera quando o tempo zera. A compra nunca fecha. */
   var PLANOS = {
-    full:  {nome:'Combo Completo', preco:146, antes:699, checkout:'https://pay.cakto.com.br/exox5iw_1409006'},
+    full:  {nome:'Combo Completo', preco:147, antes:350, checkout:'https://pay.cakto.com.br/exox5iw_1409006'},
     basic: {nome:'Plan Basico',    preco:77,             checkout:'https://pay.cakto.com.br/fngyby6'}
   };
   var DURACAO = 14 * 60 + 34;
@@ -696,6 +747,14 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
   var MOEDA = 'MXN';
 
   document.documentElement.className+=' js';
+  var XMAS_END=Date.parse(window.NAVIDAD_FIN||'')||0,XMAS=Date.now()<XMAS_END;
+  if(XMAS){
+    var nd=Math.max(0,Math.ceil((XMAS_END-864e5-Date.now())/864e5));
+    var faltan=nd===0?'Hoy es Nochebuena':(nd===1?'Falta 1 día para Nochebuena':'Faltan '+nd+' días para Nochebuena');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-xfaltan]'),function(x){x.textContent='🎄 '+faltan});
+    var xd=document.getElementById('xDays');
+    if(xd)xd.textContent=nd>8?'Si empiezas hoy, terminas el plan '+(nd-7)+' días antes de Nochebuena.':nd===8?'Si empiezas hoy, terminas el plan 1 día antes de Nochebuena.':nd===7?'Si empiezas hoy, terminas el plan justo en Nochebuena.':nd>0?faltan+'. Empieza hoy y llega siendo otra.':'Última oportunidad: hoy a medianoche se acaba.';
+  }
   var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var store={get:function(k){try{return window.localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{window.localStorage.setItem(k,v)}catch(e){}}};
   function $(id){return document.getElementById(id)}
@@ -744,8 +803,8 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
   var d=params?(params.get('d')||''):'';
   if(/^[EPLR]\d{1,2}$/.test(d))top=d.charAt(0);
   if(name){
-    $('heroHand').textContent=name+', lee esto hasta el final';
-    $('finalPre').textContent=name+', o sigues esperando a que te conteste…';
+    $('heroHand').textContent=name+(XMAS?', ¿de verdad vas a pasar esta Navidad sin él?':', lee esto hasta el final');
+    $('finalPre').textContent=name+(XMAS?', puedes pasar esta Navidad esperando su mensaje…':', o sigues esperando a que te conteste…');
   }
   if(top){
     var p=PAT[top];
@@ -757,16 +816,33 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
      Primeira vez: 14:34. Continua de onde parou se ela recarregar.
      Quando zera, ela continua podendo comprar: libera mais 10 minutos e o relógio volta a rodar.
      Se ela voltar outro dia, já entra com os 10 minutos extras rodando. */
-  var KEY='pif_oferta_ate',KEY2='pif_oferta_extra',until=parseInt(store.get(KEY)||'0',10),now=Date.now();
-  if(!until||until-now>DURACAO*1000){until=now+DURACAO*1000;store.set(KEY,String(until));store.set(KEY2,'')}
   var clocks=all('[data-clock]'),mm=document.querySelector('[data-mm]'),ss=document.querySelector('[data-ss]'),sc=document.querySelector('[data-sticky-clock]');
   function two(n){return (n<10?'0':'')+n}
+  if(XMAS){
+    var hhE=document.querySelector('[data-hh]'),ddE=document.querySelector('[data-dd]'),dbox=document.querySelector('[data-dbox]'),dsep=document.querySelector('[data-dsep]'),lastX='',hotX=null;
+    (function xt(){
+      var left=Math.max(0,Math.floor((XMAS_END-Date.now())/1000));
+      if(left<=0){location.reload();return}
+      var dd=Math.floor(left/86400),hh=Math.floor(left%86400/3600),m=Math.floor(left%3600/60),sx=left%60;
+      var txt=(dd?dd+'d ':'')+two(hh)+':'+two(m)+':'+two(sx);
+      if(txt!==lastX){
+        lastX=txt;clocks.forEach(function(c){c.textContent=txt});
+        ddE.textContent=dd;hhE.textContent=two(hh);mm.textContent=two(m);ss.textContent=two(sx);
+        dbox.style.display=dsep.style.display=dd?'':'none';
+        sc.textContent='🎄 termina en '+txt;
+      }
+      var h=left<=86400;if(h!==hotX){hotX=h;document.body.classList.toggle('hot',h)}
+      setTimeout(xt,1000-(Date.now()%1000)+5);
+    })();
+  }else{
+  var KEY='pif_oferta_ate',KEY2='pif_oferta_extra',until=parseInt(store.get(KEY)||'0',10),now=Date.now();
+  if(!until||until-now>DURACAO*1000){until=now+DURACAO*1000;store.set(KEY,String(until));store.set(KEY2,'')}
   var lastTxt='',hot=null;
   function extraMode(){
     document.body.classList.add('extra');
-    $('tbarTxt').textContent='⏳ Te di '+EXTRA_MIN+' minutos más:';
-    $('cdT').textContent='Se te había acabado el tiempo. Te di '+EXTRA_MIN+' minutos más:';
-    all('[data-warn]').forEach(function(x){x.textContent='Estos minutos extra son para que no te quedes fuera. Aprovéchalo ahorita.'});
+    $('tbarTxt').querySelector('.xn').textContent='⏳ Te di '+EXTRA_MIN+' minutos más:';
+    $('cdT').querySelector('.xn').textContent='Se te había acabado el tiempo. Te di '+EXTRA_MIN+' minutos más:';
+    all('[data-warn] .xn').forEach(function(x){x.textContent='Estos minutos extra son para que no te quedes fuera. Aprovéchalo ahorita.'});
   }
   function renew(){
     until=Date.now()+EXTRA_MIN*60*1000;store.set(KEY,String(until));store.set(KEY2,'1');extraMode();
@@ -782,6 +858,7 @@ document.addEventListener('DOMContentLoaded',function(){var q=window.__q||[];win
     setTimeout(tick,1000-(Date.now()%1000)+5);
   }
   tick();
+  }
 
   /* Pixel: viu a oferta e tocou pra comprar (a compra em si é marcada no checkout) */
   try{if(typeof fbq==='function')fbq('track','ViewContent',{content_name:PLANOS.full.nome,value:PLANOS.full.preco,currency:MOEDA})}catch(e){}
