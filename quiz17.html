@@ -90,6 +90,29 @@ h2.h em{font-style:italic;color:var(--rose)}
 .gift p b{color:var(--gold)}
 .nodata{text-align:center}
 .c{text-align:center}
+/* versão curta */
+.noxmas .xm{display:none!important}
+html:not(.noxmas) .xn{display:none!important}
+.alert{display:inline-flex;align-items:center;gap:6px;margin:0 auto 14px;padding:6px 12px;border-radius:99px;background:rgba(255,120,140,.12);border:1px solid rgba(255,120,140,.42);color:#FFB3C1;font-size:12px;font-weight:800;letter-spacing:.04em}
+.hit{margin-top:10px;text-align:left;font-size:16px;font-weight:800;line-height:1.45;color:var(--tx)}
+.sl{margin-top:16px;text-align:left;background:rgba(246,237,230,.04);border:1px solid var(--line);border-radius:16px;padding:13px 15px 9px}
+.sl-t{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:6px}
+.sl ul{list-style:none}
+.sl li{display:flex;gap:9px;font-size:14.5px;line-height:1.45;color:var(--mu);padding:5px 0}
+.sl li::before{content:'✓';color:var(--rose);font-weight:900;flex:none}
+.punch{margin-top:22px;text-align:center;padding:22px 18px 20px;border-radius:24px;background:radial-gradient(80% 60% at 50% 0%,rgba(210,126,152,.2),transparent 75%),var(--card);border:1px solid rgba(235,163,183,.28)}
+.eli{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+.eli img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--rose-2)}
+.eli div{text-align:left;line-height:1.15}
+.eli b{display:block;font-size:14px}
+.eli span{font-size:12px;color:var(--mu-2)}
+.pq{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(28px,7.8vw,34px);line-height:1.06}
+.pq em{font-style:italic;color:var(--rose)}
+.pa{margin-top:10px;font-size:16px;font-weight:800;color:var(--tx);line-height:1.4}
+.pxm{margin-top:10px;font-size:13.5px;font-weight:700;color:var(--gold)}
+.go{margin-top:20px}
+#proofSec{margin-top:40px}
+#yqGo2{margin-top:8px}
 #stepB:not([hidden]){animation:fadeIn .5s ease both}
 .yesB{padding-top:6px}
 .cv-ans .gift{margin:0 0 4px}
@@ -182,14 +205,14 @@ window.NAVIDAD_FIN='2026-12-25T00:00:00-06:00';try{if(Date.now()>=Date.parse(win
   <div class="rtop" id="rtop"><span>✓ Resultado listo</span></div>
 
   <div class="content" id="content">
-   <div id="stepA">
     <section class="card result" id="resultCard">
       <p class="hello" id="hello">Tu patrón principal es</p>
       <h1 class="pname" id="pName"></h1>
       <p class="pline" id="pLine"></p>
+      <span class="alert">⚠️ Nivel de alerta: alto</span>
       <p class="pdesc" id="pDesc"></p>
-      <div class="meter"><div class="mtop"><span>Nivel de activación</span><strong id="mVal"></strong></div><div class="d10" id="d10"></div></div>
-      <div class="bars" id="bars"></div>
+      <p class="hit" id="pHit"></p>
+      <div class="sl"><p class="sl-t">Te apuesto a que ya…</p><ul id="signs"></ul></div>
     </section>
 
     <section class="card nodata" id="noData" hidden>
@@ -199,44 +222,31 @@ window.NAVIDAD_FIN='2026-12-25T00:00:00-06:00';try{if(Date.now()>=Date.parse(win
       <a class="btn" href="quiz1.html" data-next>Hacer el test<span class="arr">→</span></a>
     </section>
 
-    <section class="sec reveal" id="signsSec">
-      <p class="eyebrow">Te apuesto a que ya…</p>
-      <div class="signs" id="signs"></div>
-      <div class="signs-out"><span class="hand" id="signsOut">toca el corazón si te pasó</span></div>
+    <section class="punch" id="punch">
+      <div class="eli"><img onerror="emb(this)" src="src/img/elisa-perfil.jpg" alt="Elisa" width="38" height="38"><div><b>Elisa</b><span>te pregunta:</span></div></div>
+      <p class="pq">Sé sincera: si sigues haciendo todo igual, <em>¿algo va a cambiar?</em></p>
+      <p class="pa">Sabes que no. Si fuera a cambiar solo, ya habría cambiado.</p>
+      <p class="pxm xm" id="xFaltan">🎄 Nochebuena está a la vuelta. Todavía te da tiempo.</p>
     </section>
 
-    <section class="sec reveal">
+    <section class="go" id="go">
+      <div class="gift xm"><span class="gi">🎄</span><div><strong>Tu resultado desbloqueó la oferta de Navidad</strong><p>De <s>$350</s> a <b>$147 pesos</b>. Termina el 24 a medianoche.</p></div></div>
+      <div class="gift xn"><span class="gi">🎁</span><div><strong>Tu resultado desbloqueó un precio especial</strong><p>Al abrirlo, tienes <b>14 minutos</b> para aprovecharlo.</p></div></div>
+      <a class="btn pulse" id="yqGo" href="mulherhipnotica.html" data-next><span class="xm">Ver mi oferta de Navidad</span><span class="xn">Ver mi precio especial</span><span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <p class="btn-sub">⚡ Resultados en hasta 7 días · el promedio de nuestras alumnas</p>
+    </section>
+
+    <section class="sec reveal" id="proofSec">
       <p class="eyebrow">Capturas reales de alumnas</p>
       <h2 class="h">Dejaron de perseguirlo. <em>Él las volvió a buscar.</em></h2>
-      <p class="sub">Desliza de lado y toca para ampliar →</p>
       <div class="proof" id="proof">
         <figure class="pi"><figcaption class="cap">"Me preguntó dónde íbamos a pasar el Año Nuevo"</figcaption><img onerror="emb(this)" src="src/img/print2.jpeg" alt="Captura de una alumna contando que él le preguntó dónde iban a pasar el Año Nuevo" width="1000" height="1021" loading="lazy"></figure>
         <figure class="pi"><figcaption class="cap">"Viaja 330 km para verme esta semana" 🥹</figcaption><img onerror="emb(this)" src="src/img/depoimento1.png" alt="Captura de una alumna: respondió a una historia de Elisa contando que él va a viajar 330 km para verla esta semana" width="1000" height="1000" loading="lazy"></figure>
         <figure class="pi"><figcaption class="cap">"Hasta me preguntó cómo tengo el domingo" 👀</figcaption><img onerror="emb(this)" src="src/img/print4.jpeg" alt="Captura de una alumna: él se dio cuenta de que llegó temprano y le preguntó cómo tiene su agenda del domingo" width="1000" height="439" loading="lazy"></figure>
       </div>
       <div class="pdots" id="pdots"></div>
+      <a class="btn" id="yqGo2" href="mulherhipnotica.html" data-next>Quiero que me pase lo mismo<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </section>
-
-    <section class="sec final reveal">
-      <h2 id="finalH">Ya sabes cuál es tu patrón. <em>Ahora falta voltear la jugada.</em></h2>
-      <button class="btn pulse" id="goB" type="button">Continuar<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
-      <p class="btn-sub">Antes, contesta 4 preguntas rápidas</p>
-    </section>
-   </div>
-
-   <div id="stepB" hidden>
-    <section class="yesB">
-      <p class="eyebrow c">Contesta rapidito</p>
-      <h2 class="h c">¿Cuánto te está <em>costando esto?</em></h2>
-      <div class="costs"><span>Noches viendo el celular</span><span>Tu paz</span><span>Tu amor propio</span></div>
-      <div class="cv" id="cv">
-        <div class="cv-top"><img onerror="emb(this)" src="src/img/elisa-perfil.jpg" alt="Elisa" width="38" height="38"><div class="cv-who"><b>Elisa</b><span id="cvSt">en línea</span></div><span class="cv-n" id="cvN">1 de 4</span></div>
-        <div class="cv-body" id="cvBody" aria-live="polite"></div>
-        <div class="cv-ans" id="cvAns"><p class="hint2">Elisa está escribiendo…</p></div>
-      </div>
-    </section>
-   </div>
-
   </div>
 </main>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Captura ampliada"><img src="data:," alt=""><button type="button" aria-label="Cerrar">✕</button></div>
@@ -271,16 +281,16 @@ window.NAVIDAD_FIN='2026-12-25T00:00:00-06:00';try{if(Date.now()>=Date.parse(win
 
   var PAT={
     E:{name:'Entrega Anticipada',line:'Le entregas el corazón antes de que él te elija.',
-      desc:'Das atención, cariño y disponibilidad antes de que él mueva un dedo. Él recibe todo sin tener que conquistar nada. Y el que no tiene que conquistar, pierde las ganas.',
+      desc:'Das atención, cariño y tiempo antes de que él mueva un dedo. Él lo recibe todo sin conquistar nada.',hit:'Y el que no tiene que conquistar, pierde las ganas.',
       signs:['Contestarle al instante, aunque él se haya tardado horas en contestarte','Hacer planes pensando en él antes de que te invite a cualquier cosa','Ser siempre tú la que da el primer paso. Y el segundo. Y el tercero.']},
     P:{name:'Guardia Emocional',line:'Tu paz depende de su próximo mensaje.',
-      desc:'Tu humor sube y baja con el celular. Te contesta y tu día se siente ligero. Se tarda y todo pesa. Le diste la llave de tu paz. Y él lo siente.',
+      desc:'Te contesta y tu día brilla. Se tarda y todo pesa. Le diste la llave de tu paz.',hit:'Y cada minuto que esperas, él siente que tiene el control.',
       signs:['Desbloquear el celular sin que te haya llegado ninguna notificación','Ver que estuvo en línea y no te contestó, y que eso te arruine el día','Escribir el mensaje perfecto… y borrarlo todo']},
     L:{name:'Lazo Abierto',line:'Afuera ya se terminó. Aquí adentro, todavía no.',
-      desc:'La historia se acabó, pero tú no te has salido de ella. Relees conversaciones, te imaginas reencuentros, te preguntas en qué la regaste. Y mientras, él sigue con su vida.',
+      desc:'La historia se acabó, pero tú sigues adentro: relees, te imaginas reencuentros, te preguntas en qué la regaste.',hit:'Mientras tanto, él ya siguió con su vida.',
       signs:['Ver sus historias (o tener ganas y aguantarte)','Releer conversaciones viejas "nomás para recordar"','Pensar "¿y si lo hubiera hecho diferente…?" antes de dormir']},
     R:{name:'Guion Repetido',line:'Cambia la cara. El final siempre es el mismo.',
-      desc:'Empieza intenso, él se clava, tú te entregas… y él se enfría. Otro nombre, mismo final. No es mala suerte. Es el mismo error, otra vez.',
+      desc:'Empieza intenso, te entregas… y él se enfría. Otro nombre, mismo final.',hit:'No es mala suerte. Es tu patrón repitiéndose.',
       signs:['Pensar "¿otra vez esto?" a mitad de una relación','Que tus amigas te digan que "siempre eliges al mismo tipo"','Sentir que al principio eres todo, y luego te vuelves opción']}
   };
 
@@ -294,103 +304,23 @@ window.NAVIDAD_FIN='2026-12-25T00:00:00-06:00';try{if(Date.now()>=Date.parse(win
   if(res&&!PAT[res.top])res=null;
   if(name){
     $('hello').textContent=name+', tu patrón principal es';
-    $('finalH').innerHTML='';$('finalH').appendChild(document.createTextNode(name+', ya sabes cuál es tu patrón. '));
-    var em=el('em');em.textContent='Ahora falta voltear la jugada.';$('finalH').appendChild(em);
   }
 
   function fillResult(){
     var p=PAT[res.top];
     $('pName').textContent=p.name;$('pLine').textContent=p.line;$('pDesc').textContent=p.desc;
-    var v=3;
-    $('mVal').textContent='3/10 · crítico';
-    var d=$('d10');for(var i=0;i<10;i++){var s=el('i',i<v?'f':'');s.style.setProperty('--i',i);d.appendChild(s)}
-    if(res.pct&&res.order&&res.order.length===4){
-      res.order.forEach(function(k,ix){
-        var row=el('div','brow'+(ix===0?' top':''));
-        row.innerHTML='<div class="bl"><span></span><b></b></div><div class="track"><span></span></div>';
-        row.querySelector('.bl span').textContent=PAT[k].name;row.querySelector('.bl b').textContent=(res.pct[k]||0)+'%';
-        var sp=row.querySelector('.track span');sp.style.width=(res.pct[k]||0)+'%';sp.style.setProperty('--i',ix);
-        $('bars').appendChild(row);
-      });
-    }
-    p.signs.forEach(function(t){
-      var b=el('button','sign');b.type='button';b.setAttribute('aria-pressed','false');
-      b.innerHTML='<span class="hrt"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.6-8.6C2.2 8 4.3 5 7.4 5c1.9 0 3.4 1.1 4.6 2.6C13.2 6.1 14.7 5 16.6 5c3.1 0 5.2 3 4 6.4C19 15.6 12 20 12 20z"/></svg></span><span class="st"></span>';
-      b.querySelector('.st').textContent=t;
-      fastTap(b,function(){
-        b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
-        try{if(navigator.vibrate)navigator.vibrate(8)}catch(e){}
-        var n=document.querySelectorAll('.sign[aria-pressed="true"]').length;
-        $('signsOut').textContent=n===0?'toca el corazón si te pasó':n===1?'con una ya es suficiente para cansarte, ¿verdad?':n===2?'dos de tres. lo sabía.':'las tres. no estás sola en esto.';
-      });
-      $('signs').appendChild(b);
-    });
+    $('pHit').textContent=p.hit;
+    p.signs.forEach(function(t){var li=el('li');li.textContent=t;$('signs').appendChild(li)});
   }
   if(res){fillResult()}else{
-    $('resultCard').hidden=true;$('noData').hidden=false;$('signsSec').hidden=true;
+    $('resultCard').hidden=true;$('noData').hidden=false;$('punch').hidden=true;$('go').hidden=true;$('proofSec').hidden=true;
   }
 
-  /* um botão só no fim: abre as 4 perguntas */
-  $('goB').addEventListener('click',function(){
-    $('stepA').hidden=true;$('rtop').hidden=true;$('stepB').hidden=false;window.scrollTo(0,0);
-    setTimeout(startYes,350);
-  });
-
-  /* ===== conversa: 3 de sim + 1 bem forte no final. Sim em cima, Não embaixo ===== */
-  var yesStarted=false;
-  function startYes(){
-    if(yesStarted)return;yesStarted=true;
-    var Q=[
-      {t:'¿Ya te cansaste de ser siempre la que lo busca?',e:'😔',ry:'Lo sé. Cansa hacer la parte de los dos.',rn:'Aun así llegaste hasta aquí. Algo te incomoda.'},
-      {t:'¿Te ha pasado quedarte viendo el celular, esperando a que te conteste?',e:'😞',ry:'Y cada minuto que esperas, él siente que tiene el control.',rn:'Qué bueno. Pero te apuesto a que ya le diste demasiadas vueltas a algún mensaje suyo.'},
-      {t:'¿Quieres descubrir el secreto para que él vuelva a buscarte?',e:'😍',ry:'Entonces estás en el lugar correcto. Pero el secreto no te lo cuento aquí 🤫',rn:'Está bien. Pero mereces que te elijan, no quedarte esperando.'},
-      {t:'Sé sincera: si sigues haciendo todo igual, ¿algo va a cambiar?',e:'',ry:'Sabes que no. Si fuera a cambiar solo, ya habría cambiado.',rn:'Exacto. Así como está, no cambia. Ni tú, ni él.',emo:true}
-    ];
-    var body=$('cvBody'),ans=$('cvAns'),st=$('cvSt'),num=$('cvN'),i=0;
-    function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
-    function down(){body.scrollTop=body.scrollHeight}
-    function add(html,cls){var m=el('div','cm '+cls);m.innerHTML=html;body.appendChild(m);down();return m}
-    function plain(h){return h.replace(/<[^>]+>/g,'')}
-    function typing(html){
-      var d=add('<i></i><i></i><i></i>','her dots');st.textContent='escribiendo…';st.className='typing';
-      return wait(Math.max(900,Math.min(1900,800+plain(html).length*12))).then(function(){d.remove();st.textContent='en línea';st.className=''});
-    }
-    function her(html,cls){return typing(html).then(function(){add(html,'her'+(cls?' '+cls:''))})}
-    function read(html){var w=plain(html).split(/\s+/).length;return wait(Math.max(900,Math.min(2600,500+w*190)))}
-    function hint(){ans.innerHTML='<p class="hint2">Elisa está escribiendo…</p>'}
-    function choose(q){
-      return new Promise(function(resolve){
-        ans.innerHTML='';
-        var y=el('button','ab sim');y.type='button';y.innerHTML='Sí'+(q.e?' <span class="em" aria-hidden="true">'+q.e+'</span>':'');
-        var n=el('button','ab nao');n.type='button';n.textContent='No';
-        var done=false;
-        function pick(v){
-          if(done)return;done=true;
-          try{if(navigator.vibrate)navigator.vibrate(10)}catch(e){}
-          ans.innerHTML='';add(v?('Sí'+(q.e?' '+q.e:'')):'No','me');resolve(v);
-        }
-        fastTap(y,function(){pick(true)});fastTap(n,function(){pick(false)});
-        ans.appendChild(y);ans.appendChild(n);
-      });
-    }
-    function ask(){
-      var q=Q[i];num.textContent=(i+1)+' de '+Q.length;hint();
-      return her(q.t,'q'+(q.emo?' emo':'')).then(function(){return choose(q)}).then(function(v){
-        hint();var r=v?q.ry:q.rn;
-        return wait(450).then(function(){return her(r)}).then(function(){return read(r)});
-      }).then(function(){i++;return i<Q.length?ask():end()});
-    }
-    function end(){
-      num.textContent='✓ 4 de 4';num.style.color='var(--green)';
-      var a='Entonces ya lo sabes: <b>así como está, no va a cambiar.</b>',b='La salida es el método. ¿Cómo funciona? <b>Eso nada más lo ves adentro</b> 👇';
-      return her(a).then(function(){return read(a)}).then(function(){return her(b)}).then(function(){
-        var XM=Date.now()<(Date.parse(window.NAVIDAD_FIN||'')||0);
-        ans.innerHTML=(XM?'<div class="gift"><span class="gi">🎄</span><div><strong>Tu resultado desbloqueó la oferta de Navidad</strong><p>De <s>$350</s> a <b>$147 pesos</b>. Termina el 24 a medianoche.</p></div></div>':'<div class="gift"><span class="gi">🎁</span><div><strong>Tu resultado desbloqueó un precio especial</strong><p>Al abrirlo, tienes <b>14 minutos</b> para aprovecharlo.</p></div></div>')+'<a class="btn pulse" id="yqGo" href="mulherhipnotica.html">'+(XM?'Ver mi oferta de Navidad':'Ver mi precio especial')+'<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
-        $('yqGo').href=withQS('mulherhipnotica.html');
-        var g=$('yqGo').getBoundingClientRect();if(g.bottom>innerHeight-10)window.scrollBy({top:g.bottom-innerHeight+24,behavior:'smooth'});
-      });
-    }
-    her('Contéstame con sinceridad, ¿va? <b>Nada más sí o no.</b>').then(function(){return wait(800)}).then(ask);
+  /* Natal: quantos dias faltam pra Nochebuena */
+  var XE=Date.parse(window.NAVIDAD_FIN||'')||0;
+  if(Date.now()<XE){
+    var nd=Math.max(0,Math.ceil((XE-864e5-Date.now())/864e5));
+    $('xFaltan').textContent=nd===0?'🎄 Hoy es Nochebuena. Es tu última oportunidad.':nd===1?'🎄 Falta 1 día para Nochebuena. Todavía te da tiempo.':'🎄 Faltan '+nd+' días para Nochebuena. Todavía te da tiempo.';
   }
 
   /* carrossel + print ampliado */
