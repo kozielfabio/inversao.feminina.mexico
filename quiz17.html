@@ -171,6 +171,9 @@ footer{margin-top:44px;text-align:center;font-size:11.5px;color:var(--mu-2)}
 /* imagens: usa o arquivo de src/img. Se não achar (pasta não subiu ou página aberta no computador), usa a cópia embutida no fim da página */
 function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').split('/').pop().replace(/\.[^.]+$/,'');if(i.__e)return;var D=window.__EMB;if(!D){(window.__q=window.__q||[]).push(i);return}if(D[k]){i.__e=1;i.src=D[k]}}
 </script>
+<script>/* NAVIDAD: a oferta de Natal vale até aqui (hora da Cidade do México).
+   Depois disso, o funil volta sozinho pra versão normal. */
+window.NAVIDAD_FIN='2026-12-25T00:00:00-06:00';try{if(Date.now()>=Date.parse(window.NAVIDAD_FIN))document.documentElement.className+=' noxmas'}catch(e){}</script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2212006799754911&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -381,7 +384,8 @@ function emb(i){var k=i.getAttribute('data-emb')||(i.getAttribute('src')||'').sp
       num.textContent='✓ 4 de 4';num.style.color='var(--green)';
       var a='Entonces ya lo sabes: <b>así como está, no va a cambiar.</b>',b='La salida es el método. ¿Cómo funciona? <b>Eso nada más lo ves adentro</b> 👇';
       return her(a).then(function(){return read(a)}).then(function(){return her(b)}).then(function(){
-        ans.innerHTML='<div class="gift"><span class="gi">🎁</span><div><strong>Tu resultado desbloqueó un precio especial</strong><p>Al abrirlo, tienes <b>14 minutos</b> para aprovecharlo.</p></div></div><a class="btn pulse" id="yqGo" href="mulherhipnotica.html">Ver mi precio especial<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
+        var XM=Date.now()<(Date.parse(window.NAVIDAD_FIN||'')||0);
+        ans.innerHTML=(XM?'<div class="gift"><span class="gi">🎄</span><div><strong>Tu resultado desbloqueó la oferta de Navidad</strong><p>De <s>$350</s> a <b>$147 pesos</b>. Termina el 24 a medianoche.</p></div></div>':'<div class="gift"><span class="gi">🎁</span><div><strong>Tu resultado desbloqueó un precio especial</strong><p>Al abrirlo, tienes <b>14 minutos</b> para aprovecharlo.</p></div></div>')+'<a class="btn pulse" id="yqGo" href="mulherhipnotica.html">'+(XM?'Ver mi oferta de Navidad':'Ver mi precio especial')+'<span class="arr"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
         $('yqGo').href=withQS('mulherhipnotica.html');
         var g=$('yqGo').getBoundingClientRect();if(g.bottom>innerHeight-10)window.scrollBy({top:g.bottom-innerHeight+24,behavior:'smooth'});
       });
